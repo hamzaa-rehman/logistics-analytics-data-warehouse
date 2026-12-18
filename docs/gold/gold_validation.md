@@ -9,7 +9,7 @@ The repeatable SQL is maintained in:
 - [Gold structural and fact validation SQL](../../scripts/gold/validate_gold.sql)
 - [Gold measure reconciliation SQL](../../scripts/gold/reconcile_gold_measures.sql)
 
-**Overall status:** The Gold structural, relationship, dimension and fact business-key, dimension and fact row-count, selected measure-reconciliation, and date-dimension checks documented here have passed based on SQL results executed and shared by the project owner. The eight Gold reporting views have since been implemented, validated, and documented in [Gold Reporting Views](gold_reporting_views.md). The Power BI semantic model and reports remain downstream work and are not represented as completed here.
+**Overall status:** The Gold structural, relationship, dimension and fact business-key, dimension and fact row-count, selected measure-reconciliation, and date-dimension checks documented here have passed based on SQL results executed and shared by the project owner. The eight Gold reporting views have also been implemented, validated, and documented in [Gold Reporting Views](gold_reporting_views.md). A Power BI semantic model and five-page report are now included in the repository. This document remains the SQL-layer validation record; it does not certify Power BI visual calculations, filter interactions, or refreshed results.
 
 **Database:** `LogisticsAnalytics`  
 **Source layer:** `silver`  
@@ -176,18 +176,15 @@ The evidence above supports the following conclusions:
 5. The selected measures in the reconciliation script were preserved row by row across all 541,172 fact records.
 6. The date dimension's ISO week-year values are correct across the tested full date range, including the supplied year-boundary cases.
 
-The checks do **not** establish that every source business rule is correct, that all descriptive attributes have been exhaustively reconciled, or that future reporting calculations are automatically correct. The eight Gold reporting views apply the approved KPI definitions, aggregation grains, NULL treatment, and fanout-prevention strategies documented in [Gold Reporting Views](gold_reporting_views.md). Those principles must continue to be preserved in the Power BI semantic model and reports, which require their own validation.
+The checks do **not** establish that every source business rule is correct, that all descriptive attributes have been exhaustively reconciled, or that downstream Power BI calculations are automatically correct. The eight Gold reporting views apply the approved KPI definitions, aggregation grains, NULL treatment, and fanout-prevention strategies documented in [Gold Reporting Views](gold_reporting_views.md). The Power BI semantic model and report are separate downstream artefacts and require their own validation of measures, relationships, filter behaviour, totals, NULL handling, and refreshed data.
 
-## 10. Downstream work
+## 10. Downstream Power BI handoff
 
-The Gold structural and selected measure-preservation validation milestone is complete. The eight subject-specific Gold reporting views have also been implemented, validated, and documented. The next development stage is Power BI:
+The Gold structural and selected measure-preservation validation milestone is complete. The eight subject-specific Gold reporting views have also been implemented, validated, and documented. The repository now includes the Power BI semantic model and a five-page report under [`power-bi/`](../../power-bi/).
 
-- Build the semantic model using the approved Gold reporting views and dimensional model.
-- Define and validate report measures against the approved KPI definitions and aggregation grains.
-- Design the report pages and visuals for the revenue, delivery, fleet, customer, fuel, maintenance, safety, and truck cost subjects.
-- Test relationships, filter behaviour, totals, NULL handling, and the treatment of partial January 2025 data.
+The SQL checks in this document do not validate the Power BI layer. Before relying on a refreshed report, validate the semantic-model relationships and measures against the approved KPI definitions and reporting grains, then test visual totals, filter interactions, NULL handling, and the treatment of partial January 2025 data. Environment-specific connection and refresh instructions are maintained in [Power BI documentation](../../power-bi/README.md).
 
-These are downstream reporting deliverables, not outstanding Gold structural or measure-reconciliation checks.
+These Power BI checks are separate from, and do not change, the completed Gold structural or measure-reconciliation results.
 
 ## 11. Related artifacts
 
