@@ -290,7 +290,7 @@ The Silver layer establishes typed, relationally consistent data. It does not by
 - Zero values are retained unless a documented business rule establishes otherwise.
 - Some source measures and descriptions may still require business-context interpretation before they are used in Gold calculations.
 - The validation suite checks row counts, keys, foreign-key orphans, constraint state, key reconciliation, and selected transformations. It is not a full comparison of every non-key column between Bronze and Silver.
-- The Silver ERD is documented in Section 3.1. A separate transformation-flow diagram may be added after the end-to-end Gold loading design is finalized.
+- The Silver ERD is documented in Section 3.1. The implemented Gold transformation and reporting design are documented in the [Gold validation record](../gold/gold_validation.md) and [Gold reporting views](../gold/gold_reporting_views.md).
 
 ## 10. Gold Layer Handoff
 
