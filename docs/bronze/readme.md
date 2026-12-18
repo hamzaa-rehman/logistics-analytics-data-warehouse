@@ -102,7 +102,7 @@ The Bronze ingestion process consists of the following steps:
 2. Execute `ddl_bronze.sql` to create the 14 raw tables. **Warning:** this script drops and recreates existing Bronze tables.
 3. Make all 14 source CSV files accessible to SQL Server.
 4. Execute `load_bronze.sql`. It creates or updates the stored procedure and then automatically executes it using the folder path currently written at the end of the script (`/var/opt/mssql/logistics/`). Before running it, confirm that this path exists and is accessible from SQL Server. If your path differs, update the execution statement in the script.
-6. Validate the loaded tables and profile their contents.
+5. Validate the loaded tables and profile their contents.
 
 The procedure performs a full refresh by truncating and reloading the mapped tables one by one. It does not wrap all 14 table loads in a single transaction. If execution fails partway through, some tables may already have been refreshed while others may remain unchanged or partially loaded.
 
