@@ -1,0 +1,7 @@
+# Operating-system files
+.DS_Store
+**/.DS_Store
+
+# Power BI local settings and cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
