@@ -4,7 +4,7 @@ table 'gold vw_fuel_cost_analysis'
 	measure 'Total Recorded Fuel Cost' =
 			
 			SUM('gold vw_fuel_cost_analysis'[recorded_fuel_cost])
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		formatString: #,0.00
 		lineageTag: 1596d619-f9d5-466a-b51b-edd245c27ee8
 
 
