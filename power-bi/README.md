@@ -60,14 +60,14 @@ The semantic model contains two different on-time measures:
 - **On-Time Delivery Rate** uses the additive delivery-only numerator and denominator supplied by the Gold delivery reporting view. This is the approved delivery KPI: on-time Delivery events divided by all Delivery events.
 - **On-Time Event Rate** counts rows with `on_time_flag = TRUE()` across all rows in the event-level view, divided by all rows in that view. Because the view grain is one row per event and includes both pickup and delivery events, this is an all-event measure, not the delivery-only KPI.
 
-Do not label or use **On-Time Event Rate** as the On-Time Delivery Rate. Use the delivery-only measure when reporting delivery punctuality. If the all-event measure is not intentionally used in the report, consider removing it from the model after confirming that no visual depends on it.
+Do not label or use **On-Time Event Rate** as the On-Time Delivery Rate. The report intentionally uses this all-event measure in the **On-Time Event Rate: Pickup vs Delivery** comparison visual. Use the delivery-only measure when reporting delivery punctuality.
 
 ## Open and refresh the project
 
 1. Use a compatible version of Power BI Desktop on Windows.
 2. Clone or download the repository, preserving the complete `power-bi/` directory structure.
 3. Open `Logistics Project Dashboard.pbip` in Power BI Desktop.
-4. When prompted, configure the SQL Server data source to point to a SQL Server instance that contains this project's `DataWarehouse` database and the required `gold` schema.
+4. When prompted, configure the SQL Server data source to point to a SQL Server instance that contains this project's `LogisticsAnalytics` database and the required `gold` schema.
 5. Confirm that the SQL Server instance is reachable from the machine running Power BI Desktop and that the signed-in database account has permission to read the required Gold tables and views.
 6. Refresh the model and resolve any environment-specific connection or credential prompts.
 7. Review report totals and filter behaviour after refresh before relying on the displayed results.
