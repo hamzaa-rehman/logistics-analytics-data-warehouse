@@ -1,7 +1,7 @@
 # Gold Layer — KPI Investigations & Business Rules
 
 **Status:** Investigation reference — eight KPI areas investigated; findings and caveats carried into the implemented Gold model  
-**Purpose:** Preserve the evidence, KPI definitions, data limitations, and modelling decisions established during pre-Gold investigations. These findings informed the implemented Gold dimensional model and remain the business-rules reference for reporting-view and dashboard development.
+**Purpose:** Preserve the evidence, KPI definitions, data limitations, and modelling decisions established during pre-Gold investigations. These findings informed the implemented Gold dimensional model and remain the business-rules reference for the Gold reporting views and downstream Power BI report.
 
 > **Important:** Figures below are based on SQL query outputs shared and reviewed during the investigation. This document records those results; it does not claim that every source column has undergone full reconciliation. Where an interpretation is provisional, it is explicitly labelled.
 
@@ -513,7 +513,7 @@ The implementation preserves the analytical safeguards established during invest
 | Selected Silver-to-Gold measure reconciliation | Passed | 541,172 matched fact records; zero missing records and zero selected-measure mismatches |
 | Date dimension ISO week-year validation | Passed | 5,114 dates; zero ISO week-year mismatches and zero NULL values |
 | Reporting views | Implemented and validated | Eight subject-specific views apply the KPI definitions and fact-grain safeguards in this document; see [Gold Reporting Views](gold_reporting_views.md) |
-| Power BI reporting | Not yet implemented | Next stage; build and validate the semantic model and reports against the approved views and business rules |
+| Power BI report project | Implemented as a PBIP project under `power-bi/` | Validate its data-source configuration, semantic model, DAX measures, filters, and displayed totals separately from the Gold SQL layer; see [Power BI project guide](../../power-bi/README.md) |
 
 ## 11. Evidence and change-control notes
 
