@@ -84,7 +84,7 @@ The flow is deliberate:
 - Gold organises the validated entities into facts and dimensions, then exposes subject-specific reporting datasets.
 - BI tools can consume the Gold model and reporting views without rebuilding the core business logic in every report.
 
-## Power-bi reporting layer
+## Power BI reporting layer
 
 The completed Power BI report consumes the curated Gold reporting layer and presents the logistics dataset through five report pages:
 
