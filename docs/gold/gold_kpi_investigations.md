@@ -513,7 +513,7 @@ The implementation preserves the analytical safeguards established during invest
 | Selected Silver-to-Gold measure reconciliation | Passed | 541,172 matched fact records; zero missing records and zero selected-measure mismatches |
 | Date dimension ISO week-year validation | Passed | 5,114 dates; zero ISO week-year mismatches and zero NULL values |
 | Reporting views | Implemented and validated | Eight subject-specific views apply the KPI definitions and fact-grain safeguards in this document; see [Gold Reporting Views](gold_reporting_views.md) |
-| Power BI reporting | Not yet implemented | Next stage; build and validate the semantic model and reports against the approved views and business rules |
+| Power BI reporting | Semantic model and five-page report included in `power-bi/` | Validate DAX measures, model relationships, visual totals, slicers, and filter interactions separately after configuring and refreshing the model; see [`power-bi/README.md`](../../power-bi/README.md) |
 
 ## 11. Evidence and change-control notes
 
