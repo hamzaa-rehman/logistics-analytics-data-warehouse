@@ -58,7 +58,7 @@ The model definitions, measures, table metadata, and relationships are stored in
 1. Use a compatible version of Power BI Desktop on Windows.
 2. Clone or download the repository, preserving the complete `power-bi/` directory structure.
 3. Open `Logistics Project Dashboard.pbip` in Power BI Desktop.
-4. When prompted, configure the SQL Server data source to point to a SQL Server instance that contains this project's `LogisticsAnalytics` database and the required `gold` schema.
+4. When prompted, configure the SQL Server data source to point to a SQL Server instance that contains this project's `DataWarehouse` database and the required `gold` schema.
 5. Confirm that the SQL Server instance is reachable from the machine running Power BI Desktop and that the signed-in database account has permission to read the required Gold tables and views.
 6. Refresh the model and resolve any environment-specific connection or credential prompts.
 7. Review report totals and filter behaviour after refresh before relying on the displayed results.
