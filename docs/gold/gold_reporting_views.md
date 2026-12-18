@@ -462,4 +462,3 @@ When a reporting view changes:
 4. Reconcile changed outputs before updating reported findings.
 5. Keep related Gold documentation consistent.
 
-Additional visuals, including view-specific grain illustrations, fanout prevention, and reporting coverage, can be added to this document after they have been reviewed against the SQL implementation.
