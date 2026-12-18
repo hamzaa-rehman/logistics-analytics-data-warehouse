@@ -374,7 +374,7 @@ The semantic model includes the eight Gold reporting views and seven Gold dimens
 
 [View all five dashboard screenshots and open the Power BI project](power-bi/README.md).
 
-**Refresh requirement:** the committed project contains an environment-specific SQL Server source reference. Users must configure the data source for a SQL Server instance containing the `DataWarehouse` database and required Gold objects, then refresh the model in Power BI Desktop. The repository does not provide a hosted Power BI service report or a portable database connection.
+**Refresh requirement:** the committed project contains an environment-specific SQL Server source reference. Users must configure the data source for a SQL Server instance containing the `LogisticsAnalytics` database and required Gold objects, then refresh the model in Power BI Desktop. The repository does not provide a hosted Power BI service report or a portable database connection.
 
 **Validation boundary:** SQL validation results in this repository cover the warehouse and reporting views. The Power BI report requires separate checks of DAX measures, model relationships, visual totals, slicers, and filter interactions after refresh.
 
