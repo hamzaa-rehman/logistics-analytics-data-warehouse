@@ -94,6 +94,6 @@ The CSV is configuration metadata, not source business data and not a profiling-
 
 ## Source attribution and usage
 
-The source dataset is identified in this project as **Logistics Operations Database (Kaggle)**. Before redistributing or reusing the CSV files, users should consult the original dataset listing and its licence/usage terms. The repository should retain the original source attribution and any licence requirements that apply to the dataset.
+**Source:** Yogape Rodriguez, [Logistics Operations Database](https://www.kaggle.com/datasets/yogape/logistics-operations-database) (Kaggle, 2025). The source dataset is synthetic. Before redistributing or reusing the CSV files, consult the original Kaggle listing for its licence and usage terms. The repository's MIT licence applies to project code and documentation, not automatically to the source dataset.
 
 The profiling configuration CSV is a project-maintained metadata asset created to support this warehouse's Bronze profiling workflow.
