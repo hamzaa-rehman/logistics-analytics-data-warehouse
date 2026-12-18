@@ -16,7 +16,7 @@ It provides a foundation for subsequent processing in the Silver and Gold layers
 | Bronze columns stored as | VARCHAR |
 | Loading strategy | Full refresh |
 
-**Source dataset:** Kaggle — Logistics Operations Database.
+**Source dataset:** Yogape Rodriguez, [Logistics Operations Database](https://www.kaggle.com/datasets/yogape/logistics-operations-database) (Kaggle, 2025).
 
 The 14 source CSV files are stored in [`datasets/logistics_operations_database/`](../../datasets/logistics_operations_database/). The metadata file used to populate `bronze.profiling_config` is [`bronze_profiling_config.csv`](../../datasets/profiling_config/bronze_profiling_config.csv). See the [datasets README](../../datasets/README.md) for the source-file mapping, configuration fields, and import guidance.
 
