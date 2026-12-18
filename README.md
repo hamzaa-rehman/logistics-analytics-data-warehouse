@@ -1,6 +1,6 @@
 # Logistics Analytics Data Warehouse
 
-**A SQL Server data warehouse project that transforms raw logistics operations data into a validated dimensional model and eight business-focused reporting views.**
+**An end-to-end logistics analytics project combining a SQL Server data warehouse, eight business-focused reporting views, and a five-page Power BI dashboard.**
 
 [Repository](https://github.com/hamzaa-rehman/logistics-analytics-data-warehouse) · [Architecture](docs/diagrams/Logistics_Data_Warehouse_Architecture%20%281%29.png) · [Gold reporting views](docs/gold/gold_reporting_views.md) · [Gold data dictionary](docs/gold/gold_data_dictionary.md) · [Validation evidence](docs/gold/gold_validation.md)
 
@@ -20,6 +20,7 @@
 | Gold fact records | **541,172** |
 | Gold fact-to-dimension relationships | **18** |
 | Gold reporting views | **8** |
+| Power BI report pages | **5** |
 | Gold fact row-count and selected-measure reconciliation | **6 of 6 fact tables passed** |
 
 This project develops a multi-table logistics dataset into a structured SQL Server analytics platform. It covers the engineering work required to make operational data usable for reporting: ingestion, profiling, investigation, data-type standardisation, relational modelling, dimensional design, reporting-layer development, and validation.
@@ -352,6 +353,24 @@ This design preserves one row per customer or truck in those summary views and p
 
 - [Reporting view specifications, grains, joins, and KPI rules](docs/gold/gold_reporting_views.md)
 - [Reporting view SQL definitions](scripts/gold/views/)
+
+## Power BI dashboard
+
+The completed Power BI Project (PBIP) provides an interactive reporting layer over the Gold warehouse. The report contains five pages:
+
+| Report page | Reporting focus |
+|---|---|
+| Executive Overview | High-level operational and business performance |
+| Fleet & Cost | Fleet activity and recorded cost analysis |
+| Safety & Maintenance | Safety incidents and maintenance activity |
+| Delivery Performance | Delivery-event performance and detention |
+| Customer & Revenue | Customer activity and reported revenue |
+
+The semantic model includes the eight Gold reporting views and seven Gold dimensions. The PBIP source files are maintained in [`power-bi/`](power-bi/), with report setup, model scope, refresh requirements, and screenshot placement documented in [`power-bi/README.md`](power-bi/README.md).
+
+**Refresh requirement:** the committed project contains an environment-specific SQL Server source reference. Users must configure the data source for a SQL Server instance containing the `LogisticsAnalytics` database and required Gold objects, then refresh the model in Power BI Desktop. The repository does not provide a hosted Power BI service report or a portable database connection.
+
+**Validation boundary:** SQL validation results in this repository cover the warehouse and reporting views. The Power BI report requires separate checks of DAX measures, model relationships, visual totals, slicers, and filter interactions after refresh.
 
 ## Business findings and KPI definitions
 
