@@ -4,7 +4,7 @@ table 'gold vw_revenue_performance'
 	measure 'Total Reported Load Revenue' =
 			
 			SUM('Gold vw_revenue_performance'[reported_load_revenue])
-		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		formatString: #,0.00
 		lineageTag: d9113305-fc3c-4311-9520-512bb46fbee1
 
 
