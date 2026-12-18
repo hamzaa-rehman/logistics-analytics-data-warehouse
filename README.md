@@ -2,7 +2,7 @@
 
 **An end-to-end logistics analytics project combining a SQL Server data warehouse, eight business-focused reporting views, and a five-page Power BI dashboard.**
 
-[Repository](https://github.com/hamzaa-rehman/logistics-analytics-data-warehouse) · [Architecture](docs/diagrams/Logistics_Data_Warehouse_Architecture%20%281%29.png) · [Gold reporting views](docs/gold/gold_reporting_views.md) · [Gold data dictionary](docs/gold/gold_data_dictionary.md) · [Validation evidence](docs/gold/gold_validation.md)
+[Repository](https://github.com/hamzaa-rehman/logistics-analytics-data-warehouse) · [Architecture source](docs/diagrams/Logistics_Data_Warehouse_Architecture%20(1).drawio) · [Gold reporting views](docs/gold/gold_reporting_views.md) · [Gold data dictionary](docs/gold/gold_data_dictionary.md) · [Validation evidence](docs/gold/gold_validation.md)
 
 ---
 
@@ -70,7 +70,7 @@ These are analytical questions supported to varying degrees by the source. They 
 
 The warehouse follows the Medallion Architecture. Each layer has a defined responsibility and a separate validation purpose.
 
-![Logistics Analytics Data Warehouse architecture](docs/diagrams/Logistics_Data_Warehouse_Architecture%20%281%29.png)
+[Open the editable warehouse architecture diagram](docs/diagrams/Logistics_Data_Warehouse_Architecture%20(1).drawio). The PNG preview will be regenerated from the updated source diagram.
 
 | Layer | Purpose | Implemented design |
 |---|---|---|
