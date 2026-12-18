@@ -38,7 +38,7 @@
     Related Scripts:
     - reset_silver.sql : Drops existing Silver tables.
     - ddl_silver.sql   : Creates Silver table structures.
-    - load_silver.sql  : Loads and transforms Bronze data (planned).
+    - load_silver.sql  : Loads and transforms Bronze data.
 
     Database: LogisticsAnalytics
     Schema:   silver
@@ -455,7 +455,7 @@ CREATE TABLE silver.truck_utilization_metrics
     maintenance_events SMALLINT,         -- Number of maintenance events
     maintenance_cost   DECIMAL(8,2),     -- Total maintenance cost
     downtime_hours     DECIMAL(4,1),     -- Total downtime in hours
-    trips_per_day      DECIMAL(6,4),     -- Utilization measure; formula and scale need confirmation
+    trips_per_day      DECIMAL(6,4),     -- Average trips per calendar day; not a utilization percentage
 
     CONSTRAINT PK_truck_utilization_metrics
         PRIMARY KEY (truck_id, [month]),
