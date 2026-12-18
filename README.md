@@ -2,7 +2,7 @@
 
 **An end-to-end logistics analytics project combining a SQL Server data warehouse, eight business-focused reporting views, and a five-page Power BI dashboard.**
 
-[Repository](https://github.com/hamzaa-rehman/logistics-analytics-data-warehouse) · [Architecture source](docs/diagrams/Logistics_Data_Warehouse_Architecture%20(1).drawio) · [Gold reporting views](docs/gold/gold_reporting_views.md) · [Gold data dictionary](docs/gold/gold_data_dictionary.md) · [Validation evidence](docs/gold/gold_validation.md)
+[Repository](https://github.com/hamzaa-rehman/logistics-analytics-data-warehouse) · [Architecture source](docs/diagrams/Architecture_Diagram.drawio) · [Gold reporting views](docs/gold/gold_reporting_views.md) · [Gold data dictionary](docs/gold/gold_data_dictionary.md) · [Validation evidence](docs/gold/gold_validation.md)
 
 ---
 
@@ -494,7 +494,7 @@ The selected measures cover load weights and financial fields, trip distance and
 | docs/gold/ | Gold data dictionary, relationship investigations, KPI findings, reporting-view specifications, and validation evidence |
 | docs/diagrams/ | Architecture, Silver ERD, reporting architecture, coverage, grain, and fanout diagrams |
 | docs/data_inventory/ | Bronze data inventory workbook |
-| power-bi/ | Power BI Project (PBIP), report definition, semantic model, and dashboard documentation |
+| power-bi/ | Power BI Project (PBIP), report definition, semantic model, dashboard screenshots, and documentation |
 | scripts/bronze/ | Bronze DDL, loading, profiling, and investigation SQL |
 | scripts/silver/ | Silver DDL, transactional loading, and reset SQL |
 | scripts/gold/ | Gold DDL, loading, validation, reconciliation, investigations, and reporting views |
