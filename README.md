@@ -29,15 +29,9 @@ This project develops a multi-table logistics dataset into a structured SQL Serv
 
 ## Problem statement
 
-Logistics operations depend on connected business processes: customer orders and loads, trips, pickup and delivery events, fleet assets, fuel purchases, maintenance activities, and safety incidents. These processes generate data at different levels of detail and often store related information in separate operational tables.
+Logistics data is spread across separate operational tables and recorded at different levels of detail, making it difficult to build a consistent view of performance. Without careful control of data relationships, missing assignments, KPI definitions, and source-data limitations, analysis can produce duplicated measures, incomplete attribution, or misleading conclusions.
 
-Simply having the data does not provide a reliable basis for management reporting. Without a structured analytical data platform, an organisation can struggle to answer basic operational and financial questions consistently. Joining records at incompatible levels of detail can multiply measures; incomplete asset and personnel assignments can distort attribution; inconsistent KPI definitions can produce misleading comparisons; and unexamined source values can be mistaken for valid business measures.
-
-**The core problem this project addresses is:**
-
-> How can raw, fragmented logistics operations data be transformed into a traceable, structurally reliable, and business-oriented analytical platform that supports consistent reporting while preserving the original data, controlling data-quality risks, and making the limits of the available evidence explicit?
-
-This is a portfolio implementation using the dataset identified in the repository as the Logistics Operations Database. It is not a deployment for a named logistics company, and the project does not claim to have gathered requirements from real business stakeholders.
+This is a portfolio implementation using the Logistics Operations Database dataset. It is not a deployment for a named logistics company, and the project does not claim to have gathered requirements from real business stakeholders.
 
 ## Project objective
 
