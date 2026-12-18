@@ -32,9 +32,9 @@ The project separates raw ingestion, standardized data preparation, and analytic
 |---|---|---|
 | Bronze | Ingest and preserve source data in its raw VARCHAR representation | Implemented |
 | Silver | Convert, standardize, and relate source entities using typed relational tables | Implemented |
-| Gold | Prepare business-focused analytical models for reporting | Dimensional model, full-refresh load, and eight reporting views implemented and validated; Power BI is the next stage |
+| Gold | Prepare business-focused analytical models for reporting | Dimensional model, full-refresh load, and eight reporting views implemented and validated; Power BI PBIP report project implemented |
 
-The Bronze layer preserves source values for traceability and investigation. Silver applies the approved structural and data-type decisions. Gold builds on the validated Silver entities through a seven-dimension, six-fact dimensional model and full-refresh load procedure. Its 541,172 fact rows have passed row-count reconciliation, and selected measures across all six fact tables have passed row-level Silver-to-Gold reconciliation. Eight Gold reporting views have since been implemented and validated. See the [Gold validation record](../gold/gold_validation.md) and [Gold Reporting Views documentation](../gold/gold_reporting_views.md) for the tested scope and evidence.
+The Bronze layer preserves source values for traceability and investigation. Silver applies the approved structural and data-type decisions. Gold builds on the validated Silver entities through a seven-dimension, six-fact dimensional model and full-refresh load procedure. Its 541,172 fact rows have passed row-count reconciliation, and selected measures across all six fact tables have passed row-level Silver-to-Gold reconciliation. Eight Gold reporting views have since been implemented and validated. A downstream Power BI report project has also been implemented in PBIP format; its setup and report-level validation scope are documented in the [Power BI project guide](../../power-bi/README.md). See the [Gold validation record](../gold/gold_validation.md) and [Gold Reporting Views documentation](../gold/gold_reporting_views.md) for the tested scope and evidence.
 
 See the [Bronze layer documentation](../bronze/readme.md) for the ingestion and profiling process.
 
@@ -290,11 +290,11 @@ The Silver layer establishes typed, relationally consistent data. It does not by
 - Zero values are retained unless a documented business rule establishes otherwise.
 - Some source measures and descriptions may still require business-context interpretation before they are used in Gold calculations.
 - The validation suite checks row counts, keys, foreign-key orphans, constraint state, key reconciliation, and selected transformations. It is not a full comparison of every non-key column between Bronze and Silver.
-- The Silver ERD is documented in Section 3.1. A separate transformation-flow diagram may be added after the end-to-end Gold loading design is finalized.
+- The Silver ERD is documented in Section 3.1. A separate transformation-flow diagram may be added if it provides additional clarity beyond the implemented layer documentation.
 
 ## 10. Gold Layer Handoff
 
-The Gold dimensional model has been deployed and populated from Silver using the full-refresh procedure. Gold validation has confirmed the 18 fact-to-dimension relationships, enabled/trusted foreign-key constraints, primary-key structure, fact business-key uniqueness, and fact row-count reconciliation. Selected measure-level reconciliation has also been completed across all six fact tables: 541,172 matched records, zero missing records, and zero selected-measure mismatches. Eight Gold reporting views have since been implemented and validated. The next stage is Power BI semantic modelling and report development.
+The Gold dimensional model has been deployed and populated from Silver using the full-refresh procedure. Gold validation has confirmed the 18 fact-to-dimension relationships, enabled/trusted foreign-key constraints, primary-key structure, fact business-key uniqueness, and fact row-count reconciliation. Selected measure-level reconciliation has also been completed across all six fact tables: 541,172 matched records, zero missing records, and zero selected-measure mismatches. Eight Gold reporting views have since been implemented and validated. The downstream Power BI report project is now included in the repository. Report-level validation remains a separate activity from the SQL-layer validation documented here.
 
 See the [Gold data dictionary](../gold/gold_data_dictionary.md), [Gold validation record](../gold/gold_validation.md), [Gold Reporting Views documentation](../gold/gold_reporting_views.md), and [Gold loading procedure](../../scripts/gold/load_gold.sql).
 
