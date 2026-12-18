@@ -1,0 +1,356 @@
+table 'gold vw_revenue_performance'
+	lineageTag: 609f779a-5d68-45ac-90ef-47e3fdd50fc7
+
+	measure 'Total Reported Load Revenue' =
+			
+			SUM('Gold vw_revenue_performance'[reported_load_revenue])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: d9113305-fc3c-4311-9520-512bb46fbee1
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Loads' =
+			
+			DISTINCTCOUNT('gold vw_revenue_performance'[load_id])
+		formatString: 0
+		lineageTag: 0541d217-af75-4b49-a09a-c34116abefb2
+
+	column load_fact_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 59751184-9efd-4d3f-b40e-3acdfb6e7449
+		summarizeBy: sum
+		sourceColumn: load_fact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_id
+		dataType: string
+		lineageTag: eb07672a-3659-4c0b-b56b-d018010b51ae
+		summarizeBy: none
+		sourceColumn: load_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f1eaf636-7cd2-4ab5-99bd-d174655b89aa
+		summarizeBy: sum
+		sourceColumn: load_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2262347a-5762-42c2-b5e4-d5717446fe6d
+		summarizeBy: none
+		sourceColumn: load_date
+
+		variation Variation
+			isDefault
+			relationship: 285b7960-e7c5-4318-9146-08361d1b0f38
+			defaultHierarchy: LocalDateTable_e64c2b43-0c68-43e7-a7a5-32bfeb84c01e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column load_day_name
+		dataType: string
+		lineageTag: 82bd3b23-33db-495e-87a6-4d11ecc6292c
+		summarizeBy: none
+		sourceColumn: load_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e72d7ea-240c-4e45-9847-3a5e72d99849
+		summarizeBy: sum
+		sourceColumn: load_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f436ed2d-dd22-4dba-94df-6c528b9706db
+		summarizeBy: sum
+		sourceColumn: iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ea0dbfd-3c33-4aa0-bde2-88050ccb239e
+		summarizeBy: sum
+		sourceColumn: iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: b747268e-877d-49b0-b61f-e84ff9a5c9f1
+		summarizeBy: sum
+		sourceColumn: load_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_month_name
+		dataType: string
+		lineageTag: 9a0bf598-4f98-4167-a0d4-ee9b02b64254
+		summarizeBy: none
+		sourceColumn: load_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: e7b63dec-02bd-4883-8372-41e55cc5c7e8
+		summarizeBy: sum
+		sourceColumn: load_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 721d7968-6b9d-4961-9762-4ed79a557701
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_year_month
+		dataType: string
+		lineageTag: a7fc80bc-e506-465d-8887-18eed4b71e85
+		summarizeBy: none
+		sourceColumn: load_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_load_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5a9f2bc7-c89b-4482-b3a6-01da8c02b333
+		summarizeBy: none
+		sourceColumn: is_load_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5837e08f-7883-4b4a-95a4-4d721760d4e4
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: f6193be8-22d6-4f35-a56c-84f0996a60e2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 1653972a-20da-46a1-bfb1-49f90b73ff26
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: f227a873-7a0e-40cf-8a04-7fe20a7e60f7
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_status
+		dataType: string
+		lineageTag: 1b3639fe-270a-49f5-b40f-74ea97784b9e
+		summarizeBy: none
+		sourceColumn: account_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9fdb34af-0c01-4884-8900-763277951752
+		summarizeBy: none
+		sourceColumn: contract_start_date
+
+		variation Variation
+			isDefault
+			relationship: 3b2b7689-74bc-4eb4-9b71-5897675d6b20
+			defaultHierarchy: LocalDateTable_b53c2958-2ced-43c3-9f4f-ee09033ce293.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e8d5d9d5-6b66-4b79-8ec2-e8a64c3248a5
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: b27d234f-ec08-4f7a-b0aa-ffa2f59556c3
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: bb303ace-4b2a-487b-9b72-574e10271b9b
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_state
+		dataType: string
+		lineageTag: 29e3b20e-28dd-4f2d-bc0f-e54f0967b051
+		summarizeBy: none
+		sourceColumn: origin_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_city
+		dataType: string
+		lineageTag: 688db82e-6878-4627-ac70-f472df00aec5
+		summarizeBy: none
+		sourceColumn: destination_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_state
+		dataType: string
+		lineageTag: a03fdef0-8ac1-4a2b-bf20-29f34c86ef13
+		summarizeBy: none
+		sourceColumn: destination_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column typical_distance_miles
+		dataType: double
+		lineageTag: 9e03f9c9-31d3-4fed-a2f4-9a6f3807a358
+		summarizeBy: sum
+		sourceColumn: typical_distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column base_rate_per_mile
+		dataType: double
+		lineageTag: 924f4293-3d9d-4286-b5a5-a111df4f11c3
+		summarizeBy: sum
+		sourceColumn: base_rate_per_mile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column load_type
+		dataType: string
+		lineageTag: 62890897-592c-4bc4-a1af-72df4175d52d
+		summarizeBy: none
+		sourceColumn: load_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_status
+		dataType: string
+		lineageTag: 897398ff-ead5-488c-a03d-8e88695472fe
+		summarizeBy: none
+		sourceColumn: load_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column booking_type
+		dataType: string
+		lineageTag: cd555201-9fb6-4a10-a1ae-267d975ed75a
+		summarizeBy: none
+		sourceColumn: booking_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_lbs
+		dataType: double
+		lineageTag: af60a449-116b-44cf-b56c-abc43004b144
+		summarizeBy: sum
+		sourceColumn: weight_lbs
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pieces
+		dataType: int64
+		formatString: 0
+		lineageTag: eec44959-2b60-4422-a3f9-c1089042301e
+		summarizeBy: sum
+		sourceColumn: pieces
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_load_revenue
+		dataType: double
+		lineageTag: 1e7e8486-65cb-45c0-a4b7-0cc9117915cf
+		summarizeBy: sum
+		sourceColumn: reported_load_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_surcharge_amount
+		dataType: double
+		lineageTag: 8812d35e-e8c5-4132-845e-461b79dfc7b2
+		summarizeBy: sum
+		sourceColumn: fuel_surcharge_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accessorial_charges_amount
+		dataType: double
+		lineageTag: 25dffcd7-aaa3-47d2-942e-e1c6bea37755
+		summarizeBy: sum
+		sourceColumn: accessorial_charges_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_revenue_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_revenue_performance = Source{[Schema="gold",Item="vw_revenue_performance"]}[Data]
+				in
+				    gold_vw_revenue_performance
+
+	annotation PBI_ResultType = Table
+

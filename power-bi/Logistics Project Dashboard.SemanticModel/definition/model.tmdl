@@ -1,0 +1,55 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold vw_truck_cost_efficiency","gold vw_safety_performance","gold vw_revenue_performance","gold vw_fuel_cost_analysis","gold vw_maintenance_performance","gold vw_fleet_performance","gold vw_delivery_performance","gold vw_customer_performance","gold dim_date","gold dim_customer","gold dim_driver","gold dim_truck","gold dim_trailer","gold dim_route","gold dim_facility"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table 'gold vw_truck_cost_efficiency'
+ref table 'gold vw_safety_performance'
+ref table DateTableTemplate_3b019701-fdcd-4754-99aa-bf97cfea58d9
+ref table LocalDateTable_f7dffb9b-bf7d-4086-842c-f302d1b6b1f2
+ref table LocalDateTable_2252a26c-4ea5-4dd0-a9ec-6d51bc366b57
+ref table 'gold vw_revenue_performance'
+ref table LocalDateTable_e64c2b43-0c68-43e7-a7a5-32bfeb84c01e
+ref table LocalDateTable_b53c2958-2ced-43c3-9f4f-ee09033ce293
+ref table 'gold vw_fuel_cost_analysis'
+ref table LocalDateTable_af311ac2-7b98-4f59-99ba-f09e8f19de09
+ref table LocalDateTable_bb848eca-5a5f-497f-bcf3-fd2ecaca2d42
+ref table 'gold vw_maintenance_performance'
+ref table LocalDateTable_ce6a98ea-626a-4283-a02b-cfab1f140f7b
+ref table 'gold vw_fleet_performance'
+ref table LocalDateTable_a221fc8d-9bbc-4776-acd2-341bdae8b8b9
+ref table 'gold vw_delivery_performance'
+ref table LocalDateTable_32cba8b0-4cad-4fc1-a323-77eeb3a92e2e
+ref table LocalDateTable_0daffe2b-88bb-4b10-8a31-486cd9504326
+ref table LocalDateTable_4ed761f2-e9da-46ac-82f8-a29601de76cc
+ref table LocalDateTable_436c4e12-e11d-4f0a-9371-2d7587c92425
+ref table 'gold vw_customer_performance'
+ref table LocalDateTable_852a7a0a-9f0b-4ad3-9b70-c0fbb264c13b
+ref table LocalDateTable_3cf0e30a-c66e-4817-b3b0-eec543fe4616
+ref table 'gold dim_date'
+ref table LocalDateTable_9158b918-aea8-4ab1-8109-d2ca1e1ffe82
+ref table 'gold dim_customer'
+ref table LocalDateTable_7ba0d30a-ea4c-41e5-abb7-37f2b526f8ca
+ref table 'gold dim_driver'
+ref table LocalDateTable_fdb68e63-4dca-4d40-a86f-22dba6152422
+ref table LocalDateTable_314113aa-061e-438d-908f-93de6a57355c
+ref table 'gold dim_truck'
+ref table LocalDateTable_52053258-d839-4544-bb2e-d0dae5c359ad
+ref table 'gold dim_trailer'
+ref table LocalDateTable_165b9e1c-41a7-4a6e-b83e-6912f000eba3
+ref table 'gold dim_route'
+ref table 'gold dim_facility'
+ref table Parameter
+
+ref cultureInfo en-US
+

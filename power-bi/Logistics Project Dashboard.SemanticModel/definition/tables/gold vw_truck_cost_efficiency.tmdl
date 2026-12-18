@@ -1,0 +1,257 @@
+table 'gold vw_truck_cost_efficiency'
+	lineageTag: 68247cc0-a037-44b8-9066-5bd76d81eb0e
+
+	column truck_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00b24f2d-1875-4503-a818-6a2aedf237c7
+		summarizeBy: none
+		sourceColumn: truck_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_id
+		dataType: string
+		lineageTag: 14c70bc7-ff9d-4bef-a3c8-e7a299b348da
+		summarizeBy: none
+		sourceColumn: truck_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_number
+		dataType: string
+		lineageTag: a3fc9d11-278e-4e7a-904c-38621b9a19e2
+		summarizeBy: none
+		sourceColumn: unit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_make
+		dataType: string
+		lineageTag: 1527d826-7c66-4908-8059-542e328cc76b
+		summarizeBy: none
+		sourceColumn: truck_make
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0610ecaf-ebbe-4d55-b8a9-54b6e8a15825
+		summarizeBy: sum
+		sourceColumn: truck_model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_fuel_type
+		dataType: string
+		lineageTag: e4da8430-8f1a-4ccc-b398-b543fc94f7c6
+		summarizeBy: none
+		sourceColumn: truck_fuel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_status
+		dataType: string
+		lineageTag: ed16b200-2235-464d-8e80-4e21397a1e9a
+		summarizeBy: none
+		sourceColumn: truck_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_home_terminal
+		dataType: string
+		lineageTag: 33b27728-dcca-4907-b771-c2f7f1037489
+		summarizeBy: none
+		sourceColumn: truck_home_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_trips
+		dataType: int64
+		formatString: 0
+		lineageTag: 69cc92e8-4c27-427e-9cb5-c23fc06476e7
+		summarizeBy: sum
+		sourceColumn: total_trips
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_actual_distance_miles
+		dataType: double
+		lineageTag: 602712b2-a0b8-4679-b454-f00e5b569136
+		summarizeBy: sum
+		sourceColumn: total_actual_distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_trip_fuel_gallons_consumed
+		dataType: double
+		lineageTag: aa3e8e8d-d234-45c4-a830-26af06ecef85
+		summarizeBy: sum
+		sourceColumn: total_trip_fuel_gallons_consumed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_truck_mpg
+		dataType: double
+		lineageTag: 2fcf6ffb-f5da-4305-9a3d-ffb51590dfb8
+		summarizeBy: sum
+		sourceColumn: weighted_truck_mpg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_recorded_trip_mpg
+		dataType: double
+		lineageTag: fd948a74-f020-45f2-918c-b2b2ae3ca122
+		summarizeBy: sum
+		sourceColumn: average_recorded_trip_mpg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_idle_hours_per_trip
+		dataType: double
+		lineageTag: 29eac4f2-99dd-46c3-a7d7-7758415bab77
+		summarizeBy: sum
+		sourceColumn: average_idle_hours_per_trip
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_fuel_purchases
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e143742-b207-4332-a06d-3a641ebfd84c
+		summarizeBy: sum
+		sourceColumn: total_fuel_purchases
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_gallons_purchased
+		dataType: double
+		lineageTag: 2f7c184b-dcf1-4486-bc30-a1bb78a07ce7
+		summarizeBy: sum
+		sourceColumn: total_gallons_purchased
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_recorded_fuel_cost
+		dataType: double
+		lineageTag: 39a4cc83-e2d3-4263-9f45-0204e363b4cc
+		summarizeBy: sum
+		sourceColumn: total_recorded_fuel_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_recorded_purchase_cost_per_gallon
+		dataType: double
+		lineageTag: b296ca66-6243-4b2a-aa99-75ca02690649
+		summarizeBy: sum
+		sourceColumn: weighted_recorded_purchase_cost_per_gallon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_maintenance_records
+		dataType: int64
+		formatString: 0
+		lineageTag: add1f6a1-5d34-4472-bc70-7e17e1e38d2c
+		summarizeBy: sum
+		sourceColumn: total_maintenance_records
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_recorded_maintenance_cost
+		dataType: double
+		lineageTag: 1bae5379-1fa2-46ab-8aaf-4c22b04e5bef
+		summarizeBy: sum
+		sourceColumn: total_recorded_maintenance_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_labor_cost
+		dataType: double
+		lineageTag: 24e829e6-2f4b-4551-90aa-99bda2c48094
+		summarizeBy: sum
+		sourceColumn: total_labor_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_parts_cost
+		dataType: double
+		lineageTag: fb747a4f-07df-4809-9e08-c1d1a2f09c2f
+		summarizeBy: sum
+		sourceColumn: total_parts_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_downtime_hours
+		dataType: double
+		lineageTag: 2c73d14f-4667-40f0-9f25-2c72b36286c0
+		summarizeBy: sum
+		sourceColumn: total_downtime_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_downtime_hours_per_record
+		dataType: double
+		lineageTag: eb7b8445-3974-4837-91df-7c64d45d1794
+		summarizeBy: sum
+		sourceColumn: average_downtime_hours_per_record
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column combined_recorded_fuel_and_maintenance_cost
+		dataType: double
+		lineageTag: 9efa2ea1-ac14-4dbc-a9ae-377e20203ec4
+		summarizeBy: sum
+		sourceColumn: combined_recorded_fuel_and_maintenance_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column combined_recorded_spend_per_actual_mile_proxy
+		dataType: double
+		lineageTag: c820d111-7f5f-49a4-8950-cdfbe6af92f5
+		summarizeBy: sum
+		sourceColumn: combined_recorded_spend_per_actual_mile_proxy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_truck_cost_efficiency' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_truck_cost_efficiency = Source{[Schema="gold",Item="vw_truck_cost_efficiency"]}[Data]
+				in
+				    gold_vw_truck_cost_efficiency
+
+	annotation PBI_ResultType = Table
+

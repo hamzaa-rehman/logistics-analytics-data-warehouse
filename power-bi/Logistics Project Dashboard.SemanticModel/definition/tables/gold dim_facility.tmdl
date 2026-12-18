@@ -1,0 +1,98 @@
+table 'gold dim_facility'
+	lineageTag: ad3b0381-3534-474d-9522-e836251af2ea
+
+	column facility_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f6c5052e-9b5c-402b-b700-516b823ba1c3
+		summarizeBy: none
+		sourceColumn: facility_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 803f410b-b42a-4757-a809-89a1df84a05b
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: cdf3a54b-8526-457c-b09f-7019e580d1bc
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_type
+		dataType: string
+		lineageTag: a6183f07-fd9f-4d65-88cd-5d6b768d7ba6
+		summarizeBy: none
+		sourceColumn: facility_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 114eee0e-8382-4488-a1d7-c831112aa1e5
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: c9f46423-9db6-405e-b92c-b94af4e705fe
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: ae17855d-ffb8-42b4-adfc-c11cfdf08f66
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 901cb6a6-8289-4ed1-ac39-a93136fc9783
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dock_doors
+		dataType: int64
+		formatString: 0
+		lineageTag: a9e2b989-ad00-4aab-a225-a7993e78e38c
+		summarizeBy: none
+		sourceColumn: dock_doors
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_hours
+		dataType: string
+		lineageTag: 8b14878e-0565-4338-9c97-c87ee50058fa
+		summarizeBy: none
+		sourceColumn: operating_hours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_facility' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_facility = Source{[Schema="gold",Item="dim_facility"]}[Data]
+				in
+				    gold_dim_facility
+

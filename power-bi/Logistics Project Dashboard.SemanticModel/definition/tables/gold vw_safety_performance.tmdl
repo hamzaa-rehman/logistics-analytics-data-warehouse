@@ -1,0 +1,423 @@
+table 'gold vw_safety_performance'
+	lineageTag: 5229a1f0-54f7-4495-84ca-d3a8f1359762
+
+	measure 'Total Safety Incidents' =
+			
+			SUM('gold vw_safety_performance'[safety_incident_count])
+		formatString: 0
+		lineageTag: f2240d53-3726-445f-8165-3502d2474442
+
+	column safety_incident_fact_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6118c582-c518-4383-8b44-6935f477c919
+		summarizeBy: sum
+		sourceColumn: safety_incident_fact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_id
+		dataType: string
+		lineageTag: 16329a82-98ea-4b69-8ca1-89bc796efaec
+		summarizeBy: none
+		sourceColumn: incident_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: 4b7b7bbc-5a95-417b-a109-8511e67b51e4
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fc5a4f5-5748-4e48-a663-5b4be44b7ff2
+		summarizeBy: sum
+		sourceColumn: truck_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_id
+		dataType: string
+		lineageTag: c2eefa7f-1fec-4665-aaa1-02f7c9912cf8
+		summarizeBy: none
+		sourceColumn: truck_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_number
+		dataType: string
+		lineageTag: e7c269d1-793b-44fc-b3a0-e021daca6983
+		summarizeBy: none
+		sourceColumn: unit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_make
+		dataType: string
+		lineageTag: af8db0e2-6b10-4c43-9826-bff6ad1688be
+		summarizeBy: none
+		sourceColumn: truck_make
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ea7838d-03e0-4192-8457-db4c45660ab3
+		summarizeBy: sum
+		sourceColumn: truck_model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_status
+		dataType: string
+		lineageTag: f630618e-8d25-4449-9d86-f0163dbd12ce
+		summarizeBy: none
+		sourceColumn: truck_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8045a9e4-6879-4926-8953-7ceccdbe8b77
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		lineageTag: e3d0f598-b761-4804-8fab-b729e46b26e9
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_first_name
+		dataType: string
+		lineageTag: 853aa25c-352a-4cdd-abdf-72e145447143
+		summarizeBy: none
+		sourceColumn: driver_first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_last_name
+		dataType: string
+		lineageTag: 9a29310b-eaab-4bd3-8d73-b1fa37e85182
+		summarizeBy: none
+		sourceColumn: driver_last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_employment_status
+		dataType: string
+		lineageTag: 50a62774-1601-4278-b856-75761bcedbf6
+		summarizeBy: none
+		sourceColumn: driver_employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_home_terminal
+		dataType: string
+		lineageTag: 64b41055-a193-4658-9c8d-188fefa849bd
+		summarizeBy: none
+		sourceColumn: driver_home_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 412c2f55-6548-4708-84e3-793350f3a281
+		summarizeBy: sum
+		sourceColumn: incident_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 412861a5-a8bb-42b1-aab2-298c722fc8ae
+		summarizeBy: none
+		sourceColumn: incident_date
+
+		variation Variation
+			isDefault
+			relationship: 944ab9dc-6236-4d69-a1e3-2fe0b8895f07
+			defaultHierarchy: LocalDateTable_f7dffb9b-bf7d-4086-842c-f302d1b6b1f2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_calendar_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bc189481-1002-446f-af61-6e4a0451963c
+		summarizeBy: none
+		sourceColumn: incident_calendar_date
+
+		variation Variation
+			isDefault
+			relationship: f96e4abb-a847-4313-aa8a-3bb0d5baa221
+			defaultHierarchy: LocalDateTable_2252a26c-4ea5-4dd0-a9ec-6d51bc366b57.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column incident_day_name
+		dataType: string
+		lineageTag: fc442710-bbec-4ba5-9dfa-a58f70543c76
+		summarizeBy: none
+		sourceColumn: incident_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bc16e09-249d-432e-9497-e37cf3c8e010
+		summarizeBy: sum
+		sourceColumn: incident_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: b56f1fc2-7a82-4e8b-9277-2e4136e55092
+		summarizeBy: sum
+		sourceColumn: incident_iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3eb216f3-ea5c-4f3f-a58c-2993aad3d236
+		summarizeBy: sum
+		sourceColumn: incident_iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d1dc61-32fe-4af3-bd17-00961474ed55
+		summarizeBy: sum
+		sourceColumn: incident_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_month_name
+		dataType: string
+		lineageTag: 2fe95c8e-b0b1-4b3d-bb54-04f2ebd5aa76
+		summarizeBy: none
+		sourceColumn: incident_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: cac86f46-6f8b-46a5-9e59-50abfe3a8224
+		summarizeBy: sum
+		sourceColumn: incident_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 156b3697-ccc9-41fa-9aba-f9881dde7f7c
+		summarizeBy: sum
+		sourceColumn: incident_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_year_month
+		dataType: string
+		lineageTag: 8aabd838-bc1f-4d57-9034-dcf59aaf6785
+		summarizeBy: none
+		sourceColumn: incident_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column incident_type
+		dataType: string
+		lineageTag: 19f76ae6-6ae4-45f1-9140-613ffa181f73
+		summarizeBy: none
+		sourceColumn: incident_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		lineageTag: b3df4c08-d44d-4d75-9c25-6944f9e4431b
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_state
+		dataType: string
+		lineageTag: 6a2c7bd3-1957-42df-83df-3378eae9e0ca
+		summarizeBy: none
+		sourceColumn: location_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column at_fault_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 38b38b1d-e83e-4c03-94b1-5eedc57bca7b
+		summarizeBy: none
+		sourceColumn: at_fault_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 26731cac-bc5b-45e3-a781-43caaee1d065
+		summarizeBy: none
+		sourceColumn: injury_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column preventable_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8d07b7df-4b0a-470a-bd58-a0a689e75057
+		summarizeBy: none
+		sourceColumn: preventable_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_damage_cost
+		dataType: double
+		lineageTag: 5e113433-4d20-4dd8-8f83-5438177f86af
+		summarizeBy: sum
+		sourceColumn: vehicle_damage_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cargo_damage_cost
+		dataType: double
+		lineageTag: 6c5146d1-ba39-4e19-b24e-6bf11b4e0f5a
+		summarizeBy: sum
+		sourceColumn: cargo_damage_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column claim_amount
+		dataType: double
+		lineageTag: 78fcac73-9825-4e4f-aa8c-2f3cd8ad9985
+		summarizeBy: sum
+		sourceColumn: claim_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column safety_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b3bf922a-4b2b-455b-bca5-646e5953c59d
+		summarizeBy: sum
+		sourceColumn: safety_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column at_fault_flag_known_count
+		dataType: int64
+		formatString: 0
+		lineageTag: dc937e72-0aa8-4861-8b8c-35bc4cd2262f
+		summarizeBy: sum
+		sourceColumn: at_fault_flag_known_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column at_fault_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dae4cff-77f3-4a69-a838-e1dbe659c2f4
+		summarizeBy: sum
+		sourceColumn: at_fault_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_flag_known_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a870085d-9ac6-4d32-af95-5056d40de8f7
+		summarizeBy: sum
+		sourceColumn: injury_flag_known_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column injury_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c0d0717-ac93-42a7-b4c1-28d7b19b3664
+		summarizeBy: sum
+		sourceColumn: injury_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column preventable_flag_known_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 42500dc1-81c1-49ac-9272-9001e5f17fff
+		summarizeBy: sum
+		sourceColumn: preventable_flag_known_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column preventable_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f3f2bfe3-30d1-49ce-95ed-365e0a9a8f35
+		summarizeBy: sum
+		sourceColumn: preventable_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_assigned_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 57587358-2b11-42bb-aa53-904b78920290
+		summarizeBy: sum
+		sourceColumn: truck_assigned_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_assigned_incident_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f6f3143-33b7-4d4c-aeb5-6ce286883015
+		summarizeBy: sum
+		sourceColumn: driver_assigned_incident_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_safety_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_safety_performance = Source{[Schema="gold",Item="vw_safety_performance"]}[Data]
+				in
+				    gold_vw_safety_performance
+
+	annotation PBI_ResultType = Table
+

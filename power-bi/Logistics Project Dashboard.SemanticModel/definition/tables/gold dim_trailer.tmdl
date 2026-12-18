@@ -1,0 +1,103 @@
+table 'gold dim_trailer'
+	lineageTag: 08a33aec-58b3-42ec-8c2e-534c1909c0c1
+
+	column trailer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cacc9a5-e4fd-4891-b035-2734fa003321
+		summarizeBy: none
+		sourceColumn: trailer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_id
+		dataType: string
+		lineageTag: daa44034-03e1-40ad-880d-bf0725bb0df7
+		summarizeBy: none
+		sourceColumn: trailer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_number
+		dataType: string
+		lineageTag: 270cd303-c180-4293-a8d3-e38778d76b92
+		summarizeBy: none
+		sourceColumn: trailer_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_type
+		dataType: string
+		lineageTag: 54fccdee-d875-4537-a717-531f79f66d35
+		summarizeBy: none
+		sourceColumn: trailer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column length_feet
+		dataType: int64
+		formatString: 0
+		lineageTag: ae3854bc-4e7b-4e50-9a92-f662972773ad
+		summarizeBy: sum
+		sourceColumn: length_feet
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b80e6dba-fadf-4eb8-96e0-2adf098244a3
+		summarizeBy: sum
+		sourceColumn: model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column vin
+		dataType: string
+		lineageTag: 18e02a6a-03be-483a-9e34-22ca88bf59d0
+		summarizeBy: none
+		sourceColumn: vin
+
+		annotation SummarizationSetBy = Automatic
+
+	column acquisition_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 874ef5de-df1d-42ba-8c20-e86720430439
+		summarizeBy: none
+		sourceColumn: acquisition_date
+
+		variation Variation
+			isDefault
+			relationship: fa9c91ff-ba8c-46c9-9186-1ebeaf0ed0b2
+			defaultHierarchy: LocalDateTable_165b9e1c-41a7-4a6e-b83e-6912f000eba3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: ed3ca2b8-a135-4d48-8e2c-dc11a23cec33
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_location
+		dataType: string
+		lineageTag: 6cf26c52-62fd-42fe-a317-e971a9f14f9f
+		summarizeBy: none
+		sourceColumn: current_location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_trailer' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_trailer = Source{[Schema="gold",Item="dim_trailer"]}[Data]
+				in
+				    gold_dim_trailer
+

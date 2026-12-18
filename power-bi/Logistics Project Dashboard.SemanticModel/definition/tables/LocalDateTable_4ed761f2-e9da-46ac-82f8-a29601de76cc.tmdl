@@ -1,0 +1,116 @@
+table LocalDateTable_4ed761f2-e9da-46ac-82f8-a29601de76cc
+	isHidden
+	showAsVariationsOnly
+	lineageTag: 9729afd4-5f6e-4f72-9ffc-d7d07670019a
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 62c4b5c2-83dd-41be-89fd-4626e39f6425
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Year = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0944573d-61e9-421e-ba2a-75a36f6c1954
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column MonthNo = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ee7de37-0635-40fa-b3d5-5bc18d688edb
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Month = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 6daddf41-35f5-4417-b122-089e838cc015
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column QuarterNo = INT(([MonthNo] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d2dbea9-bc4f-410e-8ca1-9fef4ee12c67
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Quarter = "Qtr " & [QuarterNo]
+		dataType: string
+		isHidden
+		lineageTag: 79377a8f-f050-4fd0-9ca8-327e8df55ca9
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: QuarterNo
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Day = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0da42f3a-13ff-40e1-9d04-b0be275aea8a
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 9c7ad41c-ea96-4dc5-a281-b4ecf18820a6
+
+		level Year
+			lineageTag: 1be2b595-c752-475f-8802-c3d303d2244e
+			column: Year
+
+		level Quarter
+			lineageTag: a8e7a332-675a-4bfc-9bb2-c89d090510d1
+			column: Quarter
+
+		level Month
+			lineageTag: 047eea30-fbdb-48eb-93bb-6fe558c66fae
+			column: Month
+
+		level Day
+			lineageTag: 16568771-98f2-4346-aff9-5cd6621cece4
+			column: Day
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_4ed761f2-e9da-46ac-82f8-a29601de76cc = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('gold vw_delivery_performance'[scheduled_date])), 1, 1), Date(Year(MAX('gold vw_delivery_performance'[scheduled_date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

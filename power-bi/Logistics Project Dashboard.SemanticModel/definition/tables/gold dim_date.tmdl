@@ -1,0 +1,195 @@
+table 'gold dim_date'
+	lineageTag: eb81ab5d-20eb-4e32-8a2e-90d4405f428d
+
+	measure 'Previous Period Revenue' = ```
+			
+			VAR CurrentStartDate =
+			    MIN('gold dim_date'[full_date])
+			VAR CurrentEndDate =
+			    MAX('gold dim_date'[full_date])
+			VAR PeriodLength =
+			    DATEDIFF(CurrentStartDate, CurrentEndDate, DAY) + 1
+			VAR IsFullYear =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), 1, 1)
+			        && CurrentEndDate = DATE(YEAR(CurrentEndDate), 12, 31)
+			VAR IsFullMonth =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && MONTH(CurrentStartDate) = MONTH(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), MONTH(CurrentStartDate), 1)
+			        && CurrentEndDate = EOMONTH(CurrentStartDate, 0)
+			VAR PreviousStartDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 1, 1),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -2) + 1,
+			        CurrentStartDate - PeriodLength
+			    )
+			VAR PreviousEndDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 12, 31),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -1),
+			        CurrentStartDate - 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CurrentStartDate)
+			            || ISBLANK(CurrentEndDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Total Reported Load Revenue],
+			            REMOVEFILTERS('gold dim_date'),
+			            DATESBETWEEN(
+			                'gold dim_date'[full_date],
+			                PreviousStartDate,
+			                PreviousEndDate
+			            )
+			        )
+			    )
+			
+			```
+		lineageTag: 3fb566b3-a984-4d06-8901-a27a4f7fec65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a417bd5-5846-4149-b6b4-c797a7b7a4fa
+		summarizeBy: sum
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a42e56f-f235-4596-8d4c-6588cc170f45
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 8e1731e0-c134-44ea-ad13-eee6d5f40f07
+			defaultHierarchy: LocalDateTable_9158b918-aea8-4ab1-8109-d2ca1e1ffe82.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 370540c6-4462-4408-883c-e67180e3fd8c
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 0029fd75-d8ad-4f0f-8570-e7e021e24281
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 82fc4025-6df5-466a-84ef-58bce05e583c
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ce80c86-1463-40e1-b15b-bd2ade9a13d4
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ee7c5e9-0e11-49dc-be4a-49fb3e798770
+		summarizeBy: sum
+		sourceColumn: iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 469384a8-d134-4503-adc4-6f29db08dd99
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 63b3e13b-4488-4c99-a11b-0ba943ee3739
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f18b128-fff1-419a-9e3a-d3ade0b4a858
+		summarizeBy: sum
+		sourceColumn: quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a878854e-4126-4949-a2c1-48db3fe67804
+		summarizeBy: sum
+		sourceColumn: year_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: 84b4e933-d4e6-4d25-836b-b060e32e47c9
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2542e18b-15b9-45c7-9141-b83303d91dff
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('gold dim_date'[full_date])
+		formatString: 0
+		lineageTag: c54892ae-eff0-4ac1-938b-f219221dbf41
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_date = Source{[Schema="gold",Item="dim_date"]}[Data]
+				in
+				    gold_dim_date
+

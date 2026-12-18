@@ -1,0 +1,230 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 2150.4484304932735,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1502.9189128137023,
+            "y": 246.71877085641233
+          },
+          "nodeIndex": "gold vw_customer_performance",
+          "nodeLineageTag": "1fc12184-19be-4196-8dee-fbbcb305cf0f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1100.6478043172663,
+            "y": -48.568228330730449
+          },
+          "nodeIndex": "gold vw_delivery_performance",
+          "nodeLineageTag": "028b2218-0aed-4c2a-934e-80d0b1dba63d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 837.94195874855848,
+            "y": 303.69572486611241
+          },
+          "nodeIndex": "gold vw_fleet_performance",
+          "nodeLineageTag": "abc3f0b7-699d-4d2b-974c-b82577f8d773",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 596.38638113855222,
+            "y": -50
+          },
+          "nodeIndex": "gold vw_fuel_cost_analysis",
+          "nodeLineageTag": "49bb1d81-3890-4f2e-992d-96a7db8bfc75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 583.32354369540212
+          },
+          "nodeIndex": "gold vw_maintenance_performance",
+          "nodeLineageTag": "a7248553-9b43-44f9-9c60-b31e8820d07a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1217.230521874221,
+            "y": 305.10830841346205
+          },
+          "nodeIndex": "gold vw_revenue_performance",
+          "nodeLineageTag": "609f779a-5d68-45ac-90ef-47e3fdd50fc7",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 467.55382721557703,
+            "y": 585.2767263473097
+          },
+          "nodeIndex": "gold vw_safety_performance",
+          "nodeLineageTag": "5229a1f0-54f7-4495-84ca-d3a8f1359762",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 309.410224444091,
+            "y": 231.59123178522356
+          },
+          "nodeIndex": "gold vw_truck_cost_efficiency",
+          "nodeLineageTag": "68247cc0-a037-44b8-9066-5bd76d81eb0e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1736.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "eb81ab5d-20eb-4e32-8a2e-90d4405f428d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1996.7036661769307,
+            "y": 524.39720353408529
+          },
+          "nodeIndex": "gold dim_customer",
+          "nodeLineageTag": "25caa293-44d0-4064-8bf1-d6e13736bf1d",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2254.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_driver",
+          "nodeLineageTag": "f07e3321-8c63-4dfc-afea-d08968a7821e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2538.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_facility",
+          "nodeLineageTag": "ad3b0381-3534-474d-9522-e836251af2ea",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 2822.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_route",
+          "nodeLineageTag": "e2e47c7e-f59e-4d57-95c4-fa7fbb156f4b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 3106.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_trailer",
+          "nodeLineageTag": "08a33aec-58b3-42ec-8c2e-534c1909c0c1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 3390.9189128137023,
+            "y": 527.554154206731
+          },
+          "nodeIndex": "gold dim_truck",
+          "nodeLineageTag": "fd4ab36e-efce-4bcb-bbeb-b086ff8185f8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 3624.9189128137023,
+            "y": 601.554154206731
+          },
+          "nodeIndex": "Parameter",
+          "nodeLineageTag": "e2322bc1-1c33-4bf0-9576-5b5f75683746",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 38.782608695652179,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

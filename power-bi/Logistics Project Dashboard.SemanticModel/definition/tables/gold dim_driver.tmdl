@@ -1,0 +1,118 @@
+table 'gold dim_driver'
+	lineageTag: f07e3321-8c63-4dfc-afea-d08968a7821e
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9437c345-3867-474a-b7fe-0481e7f192f7
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		lineageTag: b8750d7e-b6be-4991-bbfe-291a3672bf68
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 5d6ae8a0-289b-43b0-806f-ce108a28f19d
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: e53b4632-18f3-4abe-860c-4844b0dc552e
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 354ff4af-87a4-4c09-b329-9a6d4f4b6e0d
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: 4320f38b-f4e6-4291-bb35-441e1f364047
+			defaultHierarchy: LocalDateTable_fdb68e63-4dca-4d40-a86f-22dba6152422.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column termination_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 064e1594-e081-4a83-a4a0-60cd7632348b
+		summarizeBy: none
+		sourceColumn: termination_date
+
+		variation Variation
+			isDefault
+			relationship: 73f6c99d-6445-4e77-a0af-885cca030274
+			defaultHierarchy: LocalDateTable_314113aa-061e-438d-908f-93de6a57355c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column license_state
+		dataType: string
+		lineageTag: 324be83d-7311-4785-beee-8dfccc196bea
+		summarizeBy: none
+		sourceColumn: license_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_terminal
+		dataType: string
+		lineageTag: 571dcb64-1b44-4ad8-b0d0-df5b415e745c
+		summarizeBy: none
+		sourceColumn: home_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_status
+		dataType: string
+		lineageTag: 5a2f05de-c828-4dab-91e4-29745ceec9af
+		summarizeBy: none
+		sourceColumn: employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column cdl_class
+		dataType: string
+		lineageTag: 6a96819b-1ad5-4666-b8d7-87d0794d3168
+		summarizeBy: none
+		sourceColumn: cdl_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column years_experience
+		dataType: int64
+		formatString: 0
+		lineageTag: d96bcc08-c3da-495c-95f9-db6af775c09e
+		summarizeBy: sum
+		sourceColumn: years_experience
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_driver' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_driver = Source{[Schema="gold",Item="dim_driver"]}[Data]
+				in
+				    gold_dim_driver
+

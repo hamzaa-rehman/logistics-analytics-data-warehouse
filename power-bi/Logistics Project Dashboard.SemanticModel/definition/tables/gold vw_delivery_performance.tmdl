@@ -1,0 +1,412 @@
+table 'gold vw_delivery_performance'
+	lineageTag: 028b2218-0aed-4c2a-934e-80d0b1dba63d
+
+	measure 'On-Time Delivery Rate' =
+			
+			DIVIDE(
+			    SUM('gold vw_delivery_performance'[on_time_delivery_count]),
+			    SUM('gold vw_delivery_performance'[delivery_event_count])
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e199dd59-a96e-4147-abf9-a6fbf960f79e
+
+	measure 'On-Time Event Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold vw_delivery_performance'),
+			        'gold vw_delivery_performance'[on_time_flag] = True()
+			    ),
+			    COUNTROWS('gold vw_delivery_performance')
+			)
+		formatString: 0%;-0%;0%
+		lineageTag: 1ea55d09-4fbc-4c3f-a990-a8dcc574b4b2
+
+	column delivery_event_fact_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7075effb-94e2-4428-9430-cc9ae3f69922
+		summarizeBy: sum
+		sourceColumn: delivery_event_fact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_id
+		dataType: string
+		lineageTag: a41df18d-f096-46ae-aff8-fef0df789c59
+		summarizeBy: none
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_id
+		dataType: string
+		lineageTag: 8621ffe6-cf71-4a8f-a61e-5611fd43bc20
+		summarizeBy: none
+		sourceColumn: load_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: 20176dba-1f40-4416-a798-41880b71a38c
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: 26eee1a5-23c2-4a25-8efd-f7d30ab76049
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: efa908cc-0a26-45fb-9767-e6f4aa6ebde5
+		summarizeBy: none
+		sourceColumn: scheduled_datetime
+
+		variation Variation
+			isDefault
+			relationship: 0981655c-9f12-4e47-a522-12ce9698241e
+			defaultHierarchy: LocalDateTable_32cba8b0-4cad-4fc1-a323-77eeb3a92e2e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6a1926d8-732e-401b-9ed3-ec44ecc69df8
+		summarizeBy: none
+		sourceColumn: actual_datetime
+
+		variation Variation
+			isDefault
+			relationship: b9ccca83-bced-48b9-ba06-0d15ed85a4dc
+			defaultHierarchy: LocalDateTable_0daffe2b-88bb-4b10-8a31-486cd9504326.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column detention_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: f38df8ad-4b9e-42c0-96ab-200e30f10034
+		summarizeBy: sum
+		sourceColumn: detention_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1136effa-297d-40b4-ada8-958a67f1ba9e
+		summarizeBy: none
+		sourceColumn: on_time_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f300edd6-a3dd-4ff0-b89f-bd7da074ad1e
+		summarizeBy: sum
+		sourceColumn: scheduled_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 60fd1376-f216-4cd3-a60d-98b74b88e970
+		summarizeBy: none
+		sourceColumn: scheduled_date
+
+		variation Variation
+			isDefault
+			relationship: 3180e64a-5b2a-46bc-a085-0678758813b7
+			defaultHierarchy: LocalDateTable_4ed761f2-e9da-46ac-82f8-a29601de76cc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column scheduled_day_name
+		dataType: string
+		lineageTag: 6feb09fb-8002-4fdd-b14f-a5cfd2cfbb49
+		summarizeBy: none
+		sourceColumn: scheduled_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dabb79a-405c-4710-92bd-bb921c12749d
+		summarizeBy: sum
+		sourceColumn: scheduled_iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: e5599953-87ac-4582-9284-ace756185b3f
+		summarizeBy: sum
+		sourceColumn: scheduled_iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 33c37893-7c58-4ef7-80ea-d33bc33f8b28
+		summarizeBy: sum
+		sourceColumn: scheduled_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_month_name
+		dataType: string
+		lineageTag: 99ffc16d-cd2e-49b0-aa6b-8818e0fcd6e3
+		summarizeBy: none
+		sourceColumn: scheduled_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 717bac42-a370-4d40-8d59-21801466b280
+		summarizeBy: sum
+		sourceColumn: scheduled_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheduled_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bbddd54-a339-4f9c-8d91-b5ebd68ba1b8
+		summarizeBy: sum
+		sourceColumn: scheduled_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6250f402-3109-4391-ac47-b0d1e030e074
+		summarizeBy: sum
+		sourceColumn: actual_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5cd35f8-16d3-4cf7-9e01-879e2bf21447
+		summarizeBy: none
+		sourceColumn: actual_date
+
+		variation Variation
+			isDefault
+			relationship: 981aa483-90fe-4b60-ae86-29361f56ee7f
+			defaultHierarchy: LocalDateTable_436c4e12-e11d-4f0a-9371-2d7587c92425.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_day_name
+		dataType: string
+		lineageTag: 373eb711-2749-4733-b958-10ce210ddd21
+		summarizeBy: none
+		sourceColumn: actual_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: f5ee1ddd-96cc-4493-9af9-ddd25b3c6cf2
+		summarizeBy: sum
+		sourceColumn: actual_iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: fef8cbc3-d17d-4e2b-a88c-f0593e1ad30e
+		summarizeBy: sum
+		sourceColumn: actual_iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 40be0284-71ff-4284-a0c7-48baf15939da
+		summarizeBy: sum
+		sourceColumn: actual_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_month_name
+		dataType: string
+		lineageTag: b3c00cbd-a397-4a86-ac36-4cd997fe6242
+		summarizeBy: none
+		sourceColumn: actual_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: e74467b5-70e5-4111-9b3d-a6ff4387dee6
+		summarizeBy: sum
+		sourceColumn: actual_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a005da20-b7fb-4b25-8859-d3e7553bf41c
+		summarizeBy: sum
+		sourceColumn: actual_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_year_month
+		dataType: string
+		lineageTag: e4e67b3c-cac1-43c9-a6c5-f8f60ff80b5a
+		summarizeBy: none
+		sourceColumn: actual_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fdc3fc9b-afec-45ed-9a22-566624d6c4db
+		summarizeBy: none
+		sourceColumn: facility_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: e839cc6b-ff4f-44bc-aabd-215192039e85
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: d4e2109a-8ee0-4ad7-8f83-430926a3e7da
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_type
+		dataType: string
+		lineageTag: e67fc044-e2b1-406f-ba3b-bc0150983036
+		summarizeBy: none
+		sourceColumn: facility_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_city
+		dataType: string
+		lineageTag: 989af1cb-035c-4864-bbf4-6ee0de8a6353
+		summarizeBy: none
+		sourceColumn: facility_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_state
+		dataType: string
+		lineageTag: 6c447b49-8e12-4e48-b375-229eeda608d0
+		summarizeBy: none
+		sourceColumn: facility_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_location_city
+		dataType: string
+		lineageTag: 35beb0a5-834a-44f7-be65-f73e28191b64
+		summarizeBy: none
+		sourceColumn: event_location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_location_state
+		dataType: string
+		lineageTag: 983a9f99-b4db-4518-9907-027bd651cf03
+		summarizeBy: none
+		sourceColumn: event_location_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_event_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 01160fe3-99a0-404f-af3c-776e2025ef11
+		summarizeBy: sum
+		sourceColumn: delivery_event_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column on_time_delivery_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a8063d-f41e-4bb3-acde-05689d4dcc2f
+		summarizeBy: sum
+		sourceColumn: on_time_delivery_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_delivery_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: 998a0474-7366-4130-8e04-3cacc029d0ef
+		summarizeBy: sum
+		sourceColumn: late_delivery_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_event_missing_on_time_flag_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 27393222-32eb-415c-b4cc-81dbfb164a10
+		summarizeBy: sum
+		sourceColumn: delivery_event_missing_on_time_flag_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_detention_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: b16e6bde-749a-432e-87a7-401e8c7c114b
+		summarizeBy: sum
+		sourceColumn: delivery_detention_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_delivery_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_delivery_performance = Source{[Schema="gold",Item="vw_delivery_performance"]}[Data]
+				in
+				    gold_vw_delivery_performance
+
+	annotation PBI_ResultType = Table
+

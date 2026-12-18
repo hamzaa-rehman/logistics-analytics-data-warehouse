@@ -1,0 +1,422 @@
+table 'gold vw_fleet_performance'
+	lineageTag: abc3f0b7-699d-4d2b-974c-b82577f8d773
+
+	measure 'Weighted Fleet MPG' =
+			
+			DIVIDE(
+			    SUM('gold vw_fleet_performance'[actual_distance_miles]),
+			    SUM('gold vw_fleet_performance'[fuel_gallons_used])
+			)
+		lineageTag: 407121ab-b856-4a2d-9fb2-7e12553470f7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trip_fact_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3483bb9c-5ab9-44e1-acfb-b8af75b9604f
+		summarizeBy: sum
+		sourceColumn: trip_fact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: 7c9cf828-7e7b-4477-a79e-ec3c31cc31eb
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_id
+		dataType: string
+		lineageTag: 24b9d30c-c0c9-41f1-9133-284bae18cb7c
+		summarizeBy: none
+		sourceColumn: load_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 289b6132-c2f8-46df-84ce-993de7246d0d
+		summarizeBy: sum
+		sourceColumn: dispatch_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7d5ded71-c2d1-4f09-92c7-10b87a5f9b35
+		summarizeBy: none
+		sourceColumn: dispatch_date
+
+		variation Variation
+			isDefault
+			relationship: 20b8c1cb-429b-41c7-9d1d-329e0da961fd
+			defaultHierarchy: LocalDateTable_a221fc8d-9bbc-4776-acd2-341bdae8b8b9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dispatch_day_name
+		dataType: string
+		lineageTag: 14298b84-4d4d-41bf-a91a-553f32865d58
+		summarizeBy: none
+		sourceColumn: dispatch_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: d7f7d663-eb88-4de1-a34d-299c1ba83335
+		summarizeBy: sum
+		sourceColumn: dispatch_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c347690-872c-41b9-8666-a21f4317975f
+		summarizeBy: sum
+		sourceColumn: dispatch_iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: f3c4aaca-054b-4437-88b0-a32837c5fafa
+		summarizeBy: sum
+		sourceColumn: dispatch_iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 472eb772-217f-4278-9600-917d0bdbe844
+		summarizeBy: sum
+		sourceColumn: dispatch_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_month_name
+		dataType: string
+		lineageTag: 2a0d9be6-1d09-4de9-b374-b0142208d85d
+		summarizeBy: none
+		sourceColumn: dispatch_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: c0f94c4f-27ce-4d84-995a-db93c52bdb27
+		summarizeBy: sum
+		sourceColumn: dispatch_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: d437c629-5cb0-43b5-ab39-c59de29ab594
+		summarizeBy: sum
+		sourceColumn: dispatch_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatch_year_month
+		dataType: string
+		lineageTag: ba194b36-edc3-4dca-8069-10c391afcbd0
+		summarizeBy: none
+		sourceColumn: dispatch_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_dispatch_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4fd556a0-5d8e-4032-ba62-b511b965e661
+		summarizeBy: none
+		sourceColumn: is_dispatch_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e5b1fac-72b1-4553-a252-d504f1485d9b
+		summarizeBy: sum
+		sourceColumn: truck_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_id
+		dataType: string
+		lineageTag: 1ada5d21-f42b-47c4-8ce5-c4c357cd2b70
+		summarizeBy: none
+		sourceColumn: truck_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_number
+		dataType: string
+		lineageTag: 5cd966b2-79bf-47d5-98cd-f13d0fa2e195
+		summarizeBy: none
+		sourceColumn: unit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_make
+		dataType: string
+		lineageTag: 194f1771-b049-45e7-8477-a2c4c750386f
+		summarizeBy: none
+		sourceColumn: truck_make
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 766e2144-c447-4cb3-990f-c4de06035a87
+		summarizeBy: sum
+		sourceColumn: truck_model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_fuel_type
+		dataType: string
+		lineageTag: fa95affa-716b-47d3-a142-705d94adf8ff
+		summarizeBy: none
+		sourceColumn: truck_fuel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_status
+		dataType: string
+		lineageTag: c7f80e0c-51c0-4811-a27e-e7fc7c4e01a5
+		summarizeBy: none
+		sourceColumn: truck_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_home_terminal
+		dataType: string
+		lineageTag: 250e468f-d374-4ecb-9c5b-efa70257f8fe
+		summarizeBy: none
+		sourceColumn: truck_home_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b837c0d-61e4-4afc-bd08-9ec017e8793d
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		lineageTag: 637e2362-8114-4b13-b18d-1961aef365a3
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_first_name
+		dataType: string
+		lineageTag: 46a3f828-e27a-4d1a-b2af-80a9227f7f2b
+		summarizeBy: none
+		sourceColumn: driver_first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_last_name
+		dataType: string
+		lineageTag: 98687cce-dece-469c-b68f-c9e74e305662
+		summarizeBy: none
+		sourceColumn: driver_last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_employment_status
+		dataType: string
+		lineageTag: ea07b06a-af1e-44ef-8aa5-33d3098ed7d1
+		summarizeBy: none
+		sourceColumn: driver_employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b6d02c99-d10d-472f-8acc-ec329df28146
+		summarizeBy: none
+		sourceColumn: trailer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_id
+		dataType: string
+		lineageTag: 4e3e07dd-0964-41c3-b2dc-a046bcbfa4a0
+		summarizeBy: none
+		sourceColumn: trailer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_number
+		dataType: string
+		lineageTag: 7ccc7cd8-a153-4368-bfd2-768c72c7808a
+		summarizeBy: none
+		sourceColumn: trailer_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_type
+		dataType: string
+		lineageTag: 839e3d04-95b0-4fb5-a945-8e6c96344272
+		summarizeBy: none
+		sourceColumn: trailer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_status
+		dataType: string
+		lineageTag: 4f843980-2edb-48e2-be1d-a35d62bc5caa
+		summarizeBy: none
+		sourceColumn: trip_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e1d26a1d-b08b-4ad3-87df-e2d5885ccb2d
+		summarizeBy: sum
+		sourceColumn: trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_truck_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 34750c2a-112e-40bb-bd07-af7b7c97400d
+		summarizeBy: sum
+		sourceColumn: assigned_truck_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unassigned_truck_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c41c6b0-950e-447c-a294-2568b7e656c7
+		summarizeBy: sum
+		sourceColumn: unassigned_truck_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_driver_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: c4958955-3a26-47c4-b84a-8c23a4083416
+		summarizeBy: sum
+		sourceColumn: assigned_driver_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unassigned_driver_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 21d2d390-356c-4429-8e29-d4216a0b7eca
+		summarizeBy: sum
+		sourceColumn: unassigned_driver_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column assigned_trailer_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8214d9ce-ef0a-41e6-8c75-322d802b4a48
+		summarizeBy: sum
+		sourceColumn: assigned_trailer_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unassigned_trailer_trip_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d141dca4-3a62-4357-8681-dd96470988c2
+		summarizeBy: sum
+		sourceColumn: unassigned_trailer_trip_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_distance_miles
+		dataType: double
+		lineageTag: 8e3bda9f-8e03-4930-ba06-d826144e9284
+		summarizeBy: sum
+		sourceColumn: actual_distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_duration_hours
+		dataType: double
+		lineageTag: 59c6689d-888a-4d7a-b1a3-bb57a78b18b3
+		summarizeBy: sum
+		sourceColumn: actual_duration_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_gallons_used
+		dataType: double
+		lineageTag: d635e24e-99cc-469c-84f2-739b4f316f90
+		summarizeBy: sum
+		sourceColumn: fuel_gallons_used
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_mpg
+		dataType: double
+		lineageTag: fce1f2ea-24e4-4a3b-9c9c-f472c9bd3bf4
+		summarizeBy: sum
+		sourceColumn: average_mpg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column idle_time_hours
+		dataType: double
+		lineageTag: 9fdfa17d-8dac-47d8-a18b-0a697a7d636d
+		summarizeBy: sum
+		sourceColumn: idle_time_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold vw_fleet_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_fleet_performance = Source{[Schema="gold",Item="vw_fleet_performance"]}[Data]
+				in
+				    gold_vw_fleet_performance
+
+	annotation PBI_ResultType = Table
+

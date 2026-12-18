@@ -1,0 +1,354 @@
+table 'gold vw_fuel_cost_analysis'
+	lineageTag: 49bb1d81-3890-4f2e-992d-96a7db8bfc75
+
+	measure 'Total Recorded Fuel Cost' =
+			
+			SUM('gold vw_fuel_cost_analysis'[recorded_fuel_cost])
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1596d619-f9d5-466a-b51b-edd245c27ee8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column fuel_purchase_fact_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 288f4681-e987-4f24-ba1c-fb0ad334ba33
+		summarizeBy: sum
+		sourceColumn: fuel_purchase_fact_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_purchase_id
+		dataType: string
+		lineageTag: 80a5c141-1428-452e-a7fb-4c404866488b
+		summarizeBy: none
+		sourceColumn: fuel_purchase_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_id
+		dataType: string
+		lineageTag: cfdf9ad3-e5f2-4985-b7dd-55c26f443182
+		summarizeBy: none
+		sourceColumn: trip_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 389b5184-fb05-475b-9594-b66bd29fb6ac
+		summarizeBy: sum
+		sourceColumn: truck_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_id
+		dataType: string
+		lineageTag: b1df7d99-4718-41a2-b39b-e77db2529d6c
+		summarizeBy: none
+		sourceColumn: truck_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_number
+		dataType: string
+		lineageTag: b740d4a6-22d4-43de-90b6-7ee24924f55d
+		summarizeBy: none
+		sourceColumn: unit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_make
+		dataType: string
+		lineageTag: 280eada2-f374-42f7-ba22-47bb52c8befa
+		summarizeBy: none
+		sourceColumn: truck_make
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e91e21f-2ce0-4ade-bd41-e8c2297717c5
+		summarizeBy: sum
+		sourceColumn: truck_model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_fuel_type
+		dataType: string
+		lineageTag: e570ced0-8ecb-4c6f-ac09-143b69343bee
+		summarizeBy: none
+		sourceColumn: truck_fuel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_status
+		dataType: string
+		lineageTag: 4da41093-0415-4e23-924e-c30334382b34
+		summarizeBy: none
+		sourceColumn: truck_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 49e3b93f-a31f-4133-b88f-7b809a04d042
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: string
+		lineageTag: 4af14ec7-7e63-4ca3-9315-b4ad983fd97f
+		summarizeBy: none
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_first_name
+		dataType: string
+		lineageTag: f1f59361-f8bc-406f-903a-77c47a34c015
+		summarizeBy: none
+		sourceColumn: driver_first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_last_name
+		dataType: string
+		lineageTag: a94f0d6e-11d5-4677-9ed5-ca16a716e787
+		summarizeBy: none
+		sourceColumn: driver_last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_employment_status
+		dataType: string
+		lineageTag: 9c643bfa-35d6-4e75-9dd9-c40bd42d3a07
+		summarizeBy: none
+		sourceColumn: driver_employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dff77f4e-f2a6-4f99-bbb9-bfe786b1f18c
+		summarizeBy: sum
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8f2308f-bffa-4d81-a550-710e34a6ace8
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 4c147ea9-e76c-4b32-8540-2b5dec748113
+			defaultHierarchy: LocalDateTable_af311ac2-7b98-4f59-99ba-f09e8f19de09.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_calendar_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d6ac3512-d3d2-4045-82e5-d800c06f971b
+		summarizeBy: none
+		sourceColumn: purchase_calendar_date
+
+		variation Variation
+			isDefault
+			relationship: 351ee435-1fa8-4ed7-b8c8-707d15a2bdc2
+			defaultHierarchy: LocalDateTable_bb848eca-5a5f-497f-bcf3-fd2ecaca2d42.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column purchase_day_name
+		dataType: string
+		lineageTag: 21d045eb-b192-47e9-9323-cc943c81edf2
+		summarizeBy: none
+		sourceColumn: purchase_day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 716f877d-e002-4c54-b025-2f9632512d33
+		summarizeBy: sum
+		sourceColumn: purchase_day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_iso_week_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb580e3-50e8-4624-bac5-a9a216d52562
+		summarizeBy: sum
+		sourceColumn: purchase_iso_week_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_iso_week_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 74983ae9-ec82-4644-ae65-dae5198c11b1
+		summarizeBy: sum
+		sourceColumn: purchase_iso_week_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 318afdf8-c53d-47f6-8586-6ea2903d69fe
+		summarizeBy: sum
+		sourceColumn: purchase_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_month_name
+		dataType: string
+		lineageTag: 55c0f7e8-870c-4619-b3cb-71e5bc98f021
+		summarizeBy: none
+		sourceColumn: purchase_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_quarter_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 54d3b820-bef6-4a42-b072-52bbe9cda906
+		summarizeBy: sum
+		sourceColumn: purchase_quarter_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b6c1675-a09f-4c00-87bf-c8ff5029bd8b
+		summarizeBy: sum
+		sourceColumn: purchase_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_year_month
+		dataType: string
+		lineageTag: 87a5944c-ef62-4ad0-b511-316b240bd7a5
+		summarizeBy: none
+		sourceColumn: purchase_year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		lineageTag: b06b8c60-ab82-4629-8ff8-25fc4fa58315
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_state
+		dataType: string
+		lineageTag: e438190a-f3da-4aca-86b4-ee2fecadc2dd
+		summarizeBy: none
+		sourceColumn: location_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column gallons
+		dataType: double
+		lineageTag: 7d4e85da-eef9-489e-89b6-99e7fff14557
+		summarizeBy: sum
+		sourceColumn: gallons
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_per_gallon
+		dataType: double
+		lineageTag: 56c6c01f-226e-405b-8253-014c5508e8f5
+		summarizeBy: sum
+		sourceColumn: price_per_gallon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recorded_fuel_cost
+		dataType: double
+		lineageTag: f01336fb-3561-4e6a-893f-6fa1c0d6dbba
+		summarizeBy: sum
+		sourceColumn: recorded_fuel_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 348d3c67-e26f-4252-bf33-36023a989ef5
+		summarizeBy: sum
+		sourceColumn: fuel_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_assigned_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: db2ad7c7-0528-4fb0-b158-96fbbe2de79a
+		summarizeBy: sum
+		sourceColumn: truck_assigned_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_unassigned_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ac53599b-ac0b-42a8-838d-d54641563b12
+		summarizeBy: sum
+		sourceColumn: truck_unassigned_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_assigned_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a82291c-8feb-42a2-a9ae-659a1f59dd39
+		summarizeBy: sum
+		sourceColumn: driver_assigned_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_unassigned_purchase_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 47560639-d311-4ec5-8ed5-7d2e58c54539
+		summarizeBy: sum
+		sourceColumn: driver_unassigned_purchase_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_fuel_cost_analysis' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_fuel_cost_analysis = Source{[Schema="gold",Item="vw_fuel_cost_analysis"]}[Data]
+				in
+				    gold_vw_fuel_cost_analysis
+
+	annotation PBI_ResultType = Table
+

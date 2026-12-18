@@ -1,0 +1,120 @@
+table 'gold dim_truck'
+	lineageTag: fd4ab36e-efce-4bcb-bbeb-b086ff8185f8
+
+	column truck_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ab8f74f-ecce-4503-9d76-052a8a54af59
+		summarizeBy: none
+		sourceColumn: truck_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_id
+		dataType: string
+		lineageTag: 7468992a-96f5-42f6-81ee-2abd63060285
+		summarizeBy: none
+		sourceColumn: truck_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_number
+		dataType: string
+		lineageTag: af433788-c5a9-4aa4-b41d-c9eed0de4830
+		summarizeBy: none
+		sourceColumn: unit_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column make
+		dataType: string
+		lineageTag: 2f51e59d-2bbe-466b-a9b9-0e82ee39964d
+		summarizeBy: none
+		sourceColumn: make
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 57e52ed1-595f-4824-81ff-739b6e5e510c
+		summarizeBy: sum
+		sourceColumn: model_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column vin
+		dataType: string
+		lineageTag: 223354f3-13da-4459-88c0-99706b765bb2
+		summarizeBy: none
+		sourceColumn: vin
+
+		annotation SummarizationSetBy = Automatic
+
+	column acquisition_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be838685-26b6-4fc0-ab57-4a2362a9c6e0
+		summarizeBy: none
+		sourceColumn: acquisition_date
+
+		variation Variation
+			isDefault
+			relationship: 521082a3-2c4c-4465-a066-b40843b87847
+			defaultHierarchy: LocalDateTable_52053258-d839-4544-bb2e-d0dae5c359ad.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acquisition_mileage
+		dataType: int64
+		formatString: 0
+		lineageTag: 536b0603-2bee-4f5b-883d-8dd7774bfbac
+		summarizeBy: sum
+		sourceColumn: acquisition_mileage
+
+		annotation SummarizationSetBy = Automatic
+
+	column fuel_type
+		dataType: string
+		lineageTag: c0ef7e3d-0008-4fbf-bc89-fb71c9246b01
+		summarizeBy: none
+		sourceColumn: fuel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column tank_capacity_gallons
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d64ada3-e909-468c-b627-0f968a013b11
+		summarizeBy: sum
+		sourceColumn: tank_capacity_gallons
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: afefd287-c88c-4e33-894f-2bcf831cd995
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_terminal
+		dataType: string
+		lineageTag: bb0d4ca6-4ade-462c-92d9-3d563304cee5
+		summarizeBy: none
+		sourceColumn: home_terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_truck' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_truck = Source{[Schema="gold",Item="dim_truck"]}[Data]
+				in
+				    gold_dim_truck
+

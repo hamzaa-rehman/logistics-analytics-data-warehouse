@@ -1,0 +1,278 @@
+table 'gold vw_customer_performance'
+	lineageTag: 1fc12184-19be-4196-8dee-fbbcb305cf0f
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT('gold vw_customer_performance'[customer_id])
+		formatString: 0
+		lineageTag: 61605e96-83ef-4072-8634-e89e614228db
+
+	measure 'Active Customers with Loads' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold vw_customer_performance'[customer_id]),
+			    'gold vw_customer_performance'[customer_load_count] > 0
+			)
+		formatString: 0
+		lineageTag: 05e495e3-3c09-49de-9a83-e6c4e1d9a8e2
+
+	measure 'Average Reported Revenue per Load' =
+			
+			DIVIDE(
+			    [Total Reported Load Revenue],
+			    SUM('gold vw_customer_performance'[customer_load_count])
+			)
+		lineageTag: 8cf7277a-35dc-4aa4-bf37-fa39e3a8f534
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d75754f8-c2ba-428d-8a4e-5430f3ebe7bb
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 1dd3e3d1-ec3d-464a-97af-dd655116a574
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 41d42ccb-b874-45e6-a6bd-1540e8d59de7
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 22800079-2147-40a6-ad97-a3fe21a54c79
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_status
+		dataType: string
+		lineageTag: a2ac2242-9900-46ce-b071-43758fac6919
+		summarizeBy: none
+		sourceColumn: account_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_freight_type
+		dataType: string
+		lineageTag: 72a01efe-9317-42a2-bde9-55e3b748aa79
+		summarizeBy: none
+		sourceColumn: primary_freight_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_terms_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 954255ae-ef46-4a8a-8a9e-ea6ff2fc1b1b
+		summarizeBy: sum
+		sourceColumn: credit_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_revenue_potential
+		dataType: int64
+		formatString: 0
+		lineageTag: 722b07f0-6a2c-4268-b60e-786d915fe453
+		summarizeBy: sum
+		sourceColumn: annual_revenue_potential
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 599bd02f-e4a7-48cf-9e78-1e1c053ac176
+		summarizeBy: none
+		sourceColumn: contract_start_date
+
+		variation Variation
+			isDefault
+			relationship: 60d5d8c6-87e0-427c-bc8f-9f5026c0a3fb
+			defaultHierarchy: LocalDateTable_852a7a0a-9f0b-4ad3-9b70-c0fbb264c13b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column contract_start_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 144a5494-3f3d-4e26-9fca-ba5caaba8ff8
+		summarizeBy: sum
+		sourceColumn: contract_start_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ebc9276-c562-4fbe-b93d-5ccf880bbda1
+		summarizeBy: sum
+		sourceColumn: contract_start_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_month_name
+		dataType: string
+		lineageTag: 8187a7ef-1ea8-4efa-bb8e-9fceff00bfde
+		summarizeBy: none
+		sourceColumn: contract_start_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_load_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9db12459-75f0-44f0-b0fd-7f73779cae39
+		summarizeBy: sum
+		sourceColumn: first_observed_load_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_load_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fb22282-857f-4680-be47-c4de85d710a6
+		summarizeBy: none
+		sourceColumn: first_observed_load_date
+
+		variation Variation
+			isDefault
+			relationship: 0e3076da-f4be-43f7-b5c0-83be0c081436
+			defaultHierarchy: LocalDateTable_3cf0e30a-c66e-4817-b3b0-eec543fe4616.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_observed_load_calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 055a9672-eb2d-4b16-a72c-7c6f73cc1dfd
+		summarizeBy: sum
+		sourceColumn: first_observed_load_calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_load_month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: a83fb854-a679-411a-91c1-27026040af2c
+		summarizeBy: sum
+		sourceColumn: first_observed_load_month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_observed_load_month_name
+		dataType: string
+		lineageTag: 2ed796ea-e49e-4d4a-b0ec-76afdae334e2
+		summarizeBy: none
+		sourceColumn: first_observed_load_month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_load_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bdd92d3-00b4-49c2-b607-987a8d05460b
+		summarizeBy: sum
+		sourceColumn: customer_load_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column reported_load_revenue
+		dataType: double
+		lineageTag: 36e8a5fa-d328-4866-ab42-22a731ee110a
+		summarizeBy: sum
+		sourceColumn: reported_load_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_surcharge_amount
+		dataType: double
+		lineageTag: 2e286494-eff3-4ffb-9f0c-286d8871ef15
+		summarizeBy: sum
+		sourceColumn: fuel_surcharge_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accessorial_charges_amount
+		dataType: double
+		lineageTag: f6f75792-cbc9-4a2b-81cc-9e5e02d69225
+		summarizeBy: sum
+		sourceColumn: accessorial_charges_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_reported_revenue_per_load
+		dataType: double
+		lineageTag: ff63523e-b863-4d72-aed6-09e5f14f41a4
+		summarizeBy: sum
+		sourceColumn: average_reported_revenue_per_load
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reported_load_revenue_contribution_pct
+		dataType: double
+		lineageTag: 8d970eca-9314-4eda-968f-fee7233740a0
+		summarizeBy: sum
+		sourceColumn: reported_load_revenue_contribution_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_revenue_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e959b85-cc0a-475c-81d4-3d0e0304d072
+		summarizeBy: sum
+		sourceColumn: customer_revenue_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Chart Label' =
+			
+			'gold vw_customer_performance'[customer_name]
+			    & " ("
+			    & 'gold vw_customer_performance'[customer_id]
+			    & ")"
+		lineageTag: ecee929f-3697-4229-aae3-b7383efecbac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold vw_customer_performance' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_vw_customer_performance = Source{[Schema="gold",Item="vw_customer_performance"]}[Data]
+				in
+				    gold_vw_customer_performance
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "21e889172d08db982cf4",
+  "displayName": "Fleet & Cost",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

@@ -1,0 +1,180 @@
+relationship 944ab9dc-6236-4d69-a1e3-2fe0b8895f07
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_safety_performance'.incident_date
+	toColumn: LocalDateTable_f7dffb9b-bf7d-4086-842c-f302d1b6b1f2.Date
+
+relationship f96e4abb-a847-4313-aa8a-3bb0d5baa221
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_safety_performance'.incident_calendar_date
+	toColumn: LocalDateTable_2252a26c-4ea5-4dd0-a9ec-6d51bc366b57.Date
+
+relationship 285b7960-e7c5-4318-9146-08361d1b0f38
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_revenue_performance'.load_date
+	toColumn: LocalDateTable_e64c2b43-0c68-43e7-a7a5-32bfeb84c01e.Date
+
+relationship 3b2b7689-74bc-4eb4-9b71-5897675d6b20
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_revenue_performance'.contract_start_date
+	toColumn: LocalDateTable_b53c2958-2ced-43c3-9f4f-ee09033ce293.Date
+
+relationship 4c147ea9-e76c-4b32-8540-2b5dec748113
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_fuel_cost_analysis'.purchase_date
+	toColumn: LocalDateTable_af311ac2-7b98-4f59-99ba-f09e8f19de09.Date
+
+relationship 351ee435-1fa8-4ed7-b8c8-707d15a2bdc2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_fuel_cost_analysis'.purchase_calendar_date
+	toColumn: LocalDateTable_bb848eca-5a5f-497f-bcf3-fd2ecaca2d42.Date
+
+relationship 59a24f9a-8dee-499a-97c5-15168361ee8e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_maintenance_performance'.maintenance_date
+	toColumn: LocalDateTable_ce6a98ea-626a-4283-a02b-cfab1f140f7b.Date
+
+relationship 20b8c1cb-429b-41c7-9d1d-329e0da961fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_fleet_performance'.dispatch_date
+	toColumn: LocalDateTable_a221fc8d-9bbc-4776-acd2-341bdae8b8b9.Date
+
+relationship 0981655c-9f12-4e47-a522-12ce9698241e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_delivery_performance'.scheduled_datetime
+	toColumn: LocalDateTable_32cba8b0-4cad-4fc1-a323-77eeb3a92e2e.Date
+
+relationship b9ccca83-bced-48b9-ba06-0d15ed85a4dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_delivery_performance'.actual_datetime
+	toColumn: LocalDateTable_0daffe2b-88bb-4b10-8a31-486cd9504326.Date
+
+relationship 3180e64a-5b2a-46bc-a085-0678758813b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_delivery_performance'.scheduled_date
+	toColumn: LocalDateTable_4ed761f2-e9da-46ac-82f8-a29601de76cc.Date
+
+relationship 981aa483-90fe-4b60-ae86-29361f56ee7f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_delivery_performance'.actual_date
+	toColumn: LocalDateTable_436c4e12-e11d-4f0a-9371-2d7587c92425.Date
+
+relationship 60d5d8c6-87e0-427c-bc8f-9f5026c0a3fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_customer_performance'.contract_start_date
+	toColumn: LocalDateTable_852a7a0a-9f0b-4ad3-9b70-c0fbb264c13b.Date
+
+relationship 0e3076da-f4be-43f7-b5c0-83be0c081436
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold vw_customer_performance'.first_observed_load_date
+	toColumn: LocalDateTable_3cf0e30a-c66e-4817-b3b0-eec543fe4616.Date
+
+relationship 8e1731e0-c134-44ea-ad13-eee6d5f40f07
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_date'.full_date
+	toColumn: LocalDateTable_9158b918-aea8-4ab1-8109-d2ca1e1ffe82.Date
+
+relationship dd65454c-c696-44e7-8eda-eaefc2466385
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_customer'.contract_start_date
+	toColumn: LocalDateTable_7ba0d30a-ea4c-41e5-abb7-37f2b526f8ca.Date
+
+relationship 4320f38b-f4e6-4291-bb35-441e1f364047
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_driver'.hire_date
+	toColumn: LocalDateTable_fdb68e63-4dca-4d40-a86f-22dba6152422.Date
+
+relationship 73f6c99d-6445-4e77-a0af-885cca030274
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_driver'.termination_date
+	toColumn: LocalDateTable_314113aa-061e-438d-908f-93de6a57355c.Date
+
+relationship 521082a3-2c4c-4465-a066-b40843b87847
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_truck'.acquisition_date
+	toColumn: LocalDateTable_52053258-d839-4544-bb2e-d0dae5c359ad.Date
+
+relationship fa9c91ff-ba8c-46c9-9186-1ebeaf0ed0b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_trailer'.acquisition_date
+	toColumn: LocalDateTable_165b9e1c-41a7-4a6e-b83e-6912f000eba3.Date
+
+relationship AutoDetected_14e04f1a-4252-4aae-b01b-9c3c619aa249
+	fromColumn: 'gold vw_revenue_performance'.load_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_b076eec9-0bf4-4e89-8300-05616ff9698d
+	fromColumn: 'gold vw_delivery_performance'.actual_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_c4421b9f-b798-4c85-aadb-087e76968005
+	fromColumn: 'gold vw_fleet_performance'.dispatch_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_f6bfc731-77f8-4068-9f53-cd87e16e373d
+	fromColumn: 'gold vw_fuel_cost_analysis'.purchase_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_fea23378-2eab-40d6-873d-6d287c1ca615
+	fromColumn: 'gold vw_maintenance_performance'.maintenance_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_1bd5a95d-0a1b-4337-ac97-aa33ed57d8af
+	fromColumn: 'gold vw_safety_performance'.incident_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_b8113fbf-9e2a-4d69-8750-a73978bb7cf7
+	fromColumn: 'gold vw_revenue_performance'.customer_key
+	toColumn: 'gold dim_customer'.customer_key
+
+relationship AutoDetected_4459f15c-3b63-45eb-9ea6-fbe5a4118d0b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'gold vw_customer_performance'.customer_key
+	toColumn: 'gold dim_customer'.customer_key
+
+relationship AutoDetected_beb627b4-0e33-4489-ac69-8f8398f4c836
+	fromColumn: 'gold vw_fleet_performance'.truck_key
+	toColumn: 'gold dim_truck'.truck_key
+
+relationship AutoDetected_91ea224c-67d1-413d-91fc-27c99659a224
+	fromColumn: 'gold vw_fuel_cost_analysis'.truck_key
+	toColumn: 'gold dim_truck'.truck_key
+
+relationship AutoDetected_c5fc7934-ef86-4d1f-aadf-fc9923a61f54
+	fromColumn: 'gold vw_maintenance_performance'.truck_key
+	toColumn: 'gold dim_truck'.truck_key
+
+relationship AutoDetected_a82c4095-8b14-4444-86ee-df63edaab53c
+	fromColumn: 'gold vw_safety_performance'.truck_key
+	toColumn: 'gold dim_truck'.truck_key
+
+relationship AutoDetected_3c6ac1fd-38be-4db9-a1cc-4a8dd11754b7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'gold vw_truck_cost_efficiency'.truck_key
+	toColumn: 'gold dim_truck'.truck_key
+
+relationship AutoDetected_5410f2c4-1bd6-4807-80cc-01d4798b6a4b
+	fromColumn: 'gold vw_fleet_performance'.driver_key
+	toColumn: 'gold dim_driver'.driver_key
+
+relationship AutoDetected_304c9f49-cf69-46bb-9df3-3c7eb55bcae9
+	fromColumn: 'gold vw_fuel_cost_analysis'.driver_key
+	toColumn: 'gold dim_driver'.driver_key
+
+relationship AutoDetected_db7537b1-85e2-42c8-b082-f2c8045eac8f
+	fromColumn: 'gold vw_safety_performance'.driver_key
+	toColumn: 'gold dim_driver'.driver_key
+
+relationship AutoDetected_1a07be1a-b11b-49ef-a514-fa8c55f57fe9
+	fromColumn: 'gold vw_fleet_performance'.trailer_key
+	toColumn: 'gold dim_trailer'.trailer_key
+
+relationship AutoDetected_450ff074-78a5-480e-9a57-63ccb0246194
+	fromColumn: 'gold vw_revenue_performance'.route_key
+	toColumn: 'gold dim_route'.route_key
+
+relationship AutoDetected_add1104c-6033-4f33-ab50-30352690be30
+	fromColumn: 'gold vw_delivery_performance'.facility_key
+	toColumn: 'gold dim_facility'.facility_key
+

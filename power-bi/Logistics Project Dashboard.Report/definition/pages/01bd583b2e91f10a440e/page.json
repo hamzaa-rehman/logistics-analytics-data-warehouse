@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "01bd583b2e91f10a440e",
+  "displayName": "Delivery Performance",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a653320381bad24e462e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Parameter"
+              }
+            },
+            "Property": "Average Delivery Detention"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "f8c9b5b6252d017691e0",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "0a299ab5a372b42a1355",
+        "boundFilter": "a653320381bad24e462e",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Parameter"
+              }
+            },
+            "Property": "Average Delivery Detention"
+          }
+        }
+      }
+    ]
+  }
+}

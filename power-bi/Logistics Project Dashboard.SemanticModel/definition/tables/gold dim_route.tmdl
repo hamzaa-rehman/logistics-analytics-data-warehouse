@@ -1,0 +1,100 @@
+table 'gold dim_route'
+	lineageTag: e2e47c7e-f59e-4d57-95c4-fa7fbb156f4b
+
+	column route_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fd39d37-4775-45b2-b35e-54a4026fd472
+		summarizeBy: none
+		sourceColumn: route_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_id
+		dataType: string
+		lineageTag: 215db398-0cee-465f-9d6e-0846337522b9
+		summarizeBy: none
+		sourceColumn: route_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 9a309721-56bf-4eca-a163-a89e682cb7ef
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_state
+		dataType: string
+		lineageTag: a5d64a3a-ec1c-4b4c-aa31-bb6d67a01b81
+		summarizeBy: none
+		sourceColumn: origin_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_city
+		dataType: string
+		lineageTag: aabe36ad-872a-4ba8-92ec-ec562c7a28d2
+		summarizeBy: none
+		sourceColumn: destination_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column destination_state
+		dataType: string
+		lineageTag: 2cfcd9ae-2857-4e93-ab0e-92260040cc70
+		summarizeBy: none
+		sourceColumn: destination_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column typical_distance_miles
+		dataType: double
+		lineageTag: a066bf9c-185d-4560-8ab0-273c7b878830
+		summarizeBy: none
+		sourceColumn: typical_distance_miles
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column base_rate_per_mile
+		dataType: double
+		lineageTag: 9bd37d6d-e670-46e1-9be5-cc38eb01fc48
+		summarizeBy: none
+		sourceColumn: base_rate_per_mile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fuel_surcharge_rate
+		dataType: double
+		lineageTag: 1f60d3e2-6311-4c81-ab44-51aab3333564
+		summarizeBy: none
+		sourceColumn: fuel_surcharge_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column typical_transit_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e0cb616-5e93-4b4f-8c3a-2414a4e7d731
+		summarizeBy: none
+		sourceColumn: typical_transit_days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_route' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_route = Source{[Schema="gold",Item="dim_route"]}[Data]
+				in
+				    gold_dim_route
+

@@ -1,0 +1,619 @@
+table 'gold dim_customer'
+	lineageTag: 25caa293-44d0-4064-8bf1-d6e13736bf1d
+
+	measure 'Revenue Change %' = ```
+			
+			VAR CurrentRevenue =
+			    [Total Reported Load Revenue]
+			VAR PreviousRevenue =
+			    [Previous Period Revenue]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousRevenue)
+			            || PreviousRevenue = 0,
+			        BLANK(),
+			        DIVIDE(
+			            CurrentRevenue - PreviousRevenue,
+			            PreviousRevenue
+			        )
+			    )
+			
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b58aacab-1cc1-4243-b1e5-672087474ff5
+
+	measure 'Revenue Comparison Label' = ```
+			
+			VAR ChangeValue =
+			    [Revenue Change %]
+			VAR PeriodLabel =
+			    [Comparison Period Label]
+			RETURN
+			    IF(
+			        ISBLANK(ChangeValue)
+			            || ISBLANK(PeriodLabel),
+			        BLANK(),
+			        FORMAT(ChangeValue, "+0.0%;-0.0%;0.0%")
+			            & " "
+			            & PeriodLabel
+			    )
+			
+			```
+		lineageTag: 7d4e329e-d3c5-41ae-90ac-a2716183873c
+
+	measure 'Revenue Indicator Colour' = ```
+			
+			VAR ChangeValue = [Revenue Change %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+			
+			```
+		lineageTag: 50d126db-4bb1-4981-9b95-4c35204b5a28
+
+	measure 'Comparison Period Label' =
+			
+			VAR StartDate =
+			    MIN('gold dim_date'[full_date])
+			VAR EndDate =
+			    MAX('gold dim_date'[full_date])
+			VAR IsFullYear =
+			    YEAR(StartDate) = YEAR(EndDate)
+			        && StartDate = DATE(YEAR(StartDate), 1, 1)
+			        && EndDate = DATE(YEAR(EndDate), 12, 31)
+			VAR IsFullMonth =
+			    YEAR(StartDate) = YEAR(EndDate)
+			        && MONTH(StartDate) = MONTH(EndDate)
+			        && StartDate = DATE(YEAR(StartDate), MONTH(StartDate), 1)
+			        && EndDate = EOMONTH(StartDate, 0)
+			RETURN
+			    IF(
+			        ISBLANK(StartDate) || ISBLANK(EndDate),
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            IsFullYear, "vs Prev Year",
+			            IsFullMonth, "vs Prev Month",
+			            "vs Prev Range"
+			        )
+			    )
+		lineageTag: 630b36b5-d219-466c-a09c-f8b8bba69023
+
+	measure 'Revenue Trend Icon' =
+			
+			VAR ChangeValue =
+			    [Revenue Change %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), BLANK(),
+			        ChangeValue > 0,
+			            "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2316A34A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M14 7h7v7'/%3E%3C/svg%3E",
+			        ChangeValue < 0,
+			            "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23DC2626' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l6 6 4-4 8 8'/%3E%3Cpath d='M14 17h7v-7'/%3E%3C/svg%3E",
+			        BLANK()
+			    )
+		lineageTag: 319ff04c-cac5-4c94-a223-0c72f36e6007
+		dataCategory: ImageUrl
+
+	measure 'Revenue Change Display' =
+			
+			VAR ChangeValue =
+			    [Revenue Change %]
+			VAR PeriodLabel =
+			    [Comparison Period Label]
+			RETURN
+			    IF(
+			        ISBLANK(ChangeValue) || ISBLANK(PeriodLabel),
+			        BLANK(),
+			        FORMAT(ChangeValue, "+0.0%;-0.0%;0.0%")
+			            & " "
+			            & PeriodLabel
+			    )
+		lineageTag: 1241769a-51ac-492b-8da9-7ecee7eb9408
+
+	measure 'Previous Period Loads' =
+			
+			VAR CurrentStartDate =
+			    MIN('gold dim_date'[full_date])
+			VAR CurrentEndDate =
+			    MAX('gold dim_date'[full_date])
+			VAR PeriodLength =
+			    DATEDIFF(CurrentStartDate, CurrentEndDate, DAY) + 1
+			VAR IsFullYear =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), 1, 1)
+			        && CurrentEndDate = DATE(YEAR(CurrentEndDate), 12, 31)
+			VAR IsFullMonth =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && MONTH(CurrentStartDate) = MONTH(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), MONTH(CurrentStartDate), 1)
+			        && CurrentEndDate = EOMONTH(CurrentStartDate, 0)
+			VAR PreviousStartDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 1, 1),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -2) + 1,
+			        CurrentStartDate - PeriodLength
+			    )
+			VAR PreviousEndDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 12, 31),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -1),
+			        CurrentStartDate - 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CurrentStartDate) || ISBLANK(CurrentEndDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Total Loads],
+			            REMOVEFILTERS('gold dim_date'),
+			            DATESBETWEEN(
+			                'gold dim_date'[full_date],
+			                PreviousStartDate,
+			                PreviousEndDate
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: 06e161a9-8991-405e-9292-ef20e42960f1
+
+	measure 'Loads Change %' =
+			
+			VAR CurrentLoads =
+			    [Total Loads]
+			VAR PreviousLoads =
+			    [Previous Period Loads]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousLoads) || PreviousLoads = 0,
+			        BLANK(),
+			        DIVIDE(
+			            CurrentLoads - PreviousLoads,
+			            PreviousLoads
+			        )
+			    )
+		lineageTag: 12151c7b-dc1d-4320-89e5-eb2be6d7354a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Loads Change Display' =
+			
+			VAR ChangeValue =
+			    [Loads Change %]
+			VAR PeriodLabel =
+			    [Comparison Period Label]
+			RETURN
+			    IF(
+			        ISBLANK(ChangeValue) || ISBLANK(PeriodLabel),
+			        BLANK(),
+			        FORMAT(ChangeValue, "+0.0%;-0.0%;0.0%")
+			            & " "
+			            & PeriodLabel
+			    )
+		lineageTag: 94ae9fb9-be62-4032-815c-97ae84746695
+
+	measure 'Loads Trend Icon' =
+			
+			VAR ChangeValue =
+			    [Loads Change %]
+			VAR IconColour =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+			VAR IconPath =
+			    SWITCH(
+			        TRUE(),
+			        ChangeValue > 0, "M3 17l6-6 4 4 8-8M14 7h7v7",
+			        ChangeValue < 0, "M3 7l6 6 4-4 8 8M14 17h7v-7",
+			        "M4 12h16"
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>"
+			        & "<path d='" & IconPath
+			        & "' fill='none' stroke='" & IconColour
+			        & "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>"
+			        & "</svg>"
+		lineageTag: 98e1c869-3187-40e3-a495-37e3a045c1f1
+		dataCategory: ImageUrl
+
+	measure 'Previous Period On-Time Rate' =
+			
+			VAR CurrentStartDate =
+			    MIN('gold dim_date'[full_date])
+			VAR CurrentEndDate =
+			    MAX('gold dim_date'[full_date])
+			VAR PeriodLength =
+			    DATEDIFF(CurrentStartDate, CurrentEndDate, DAY) + 1
+			VAR IsFullYear =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), 1, 1)
+			        && CurrentEndDate = DATE(YEAR(CurrentEndDate), 12, 31)
+			VAR IsFullMonth =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && MONTH(CurrentStartDate) = MONTH(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), MONTH(CurrentStartDate), 1)
+			        && CurrentEndDate = EOMONTH(CurrentStartDate, 0)
+			VAR PreviousStartDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 1, 1),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -2) + 1,
+			        CurrentStartDate - PeriodLength
+			    )
+			VAR PreviousEndDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 12, 31),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -1),
+			        CurrentStartDate - 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CurrentStartDate) || ISBLANK(CurrentEndDate),
+			        BLANK(),
+			        CALCULATE(
+			            [On-Time Delivery Rate],
+			            REMOVEFILTERS('gold dim_date'),
+			            DATESBETWEEN(
+			                'gold dim_date'[full_date],
+			                PreviousStartDate,
+			                PreviousEndDate
+			            )
+			        )
+			    )
+		lineageTag: 7b9a97b0-eb65-4cc2-9714-7eb8fb092591
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Rate Change' =
+			
+			VAR CurrentRate =
+			    [On-Time Delivery Rate]
+			VAR PreviousRate =
+			    [Previous Period On-Time Rate]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousRate),
+			        BLANK(),
+			        CurrentRate - PreviousRate
+			    )
+		lineageTag: c76b9d03-a553-477b-bf22-c449a20026e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Rate Trend Icon' =
+			
+			VAR ChangeValue =
+			    [On-Time Rate Change]
+			VAR IconColour =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+			VAR IconPath =
+			    SWITCH(
+			        TRUE(),
+			        ChangeValue > 0, "M3 17l6-6 4 4 8-8M14 7h7v7",
+			        ChangeValue < 0, "M3 7l6 6 4-4 8 8M14 17h7v-7",
+			        "M4 12h16"
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>"
+			        & "<path d='" & IconPath
+			        & "' fill='none' stroke='" & IconColour
+			        & "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>"
+			        & "</svg>"
+		lineageTag: a19b8e76-b734-4d70-a3a0-2950ca262638
+		dataCategory: ImageUrl
+
+	measure 'On-Time Rate Change Display' =
+			
+			VAR ChangeValue =
+			    [On-Time Rate Change]
+			VAR PeriodLabel =
+			    [Comparison Period Label]
+			RETURN
+			    IF(
+			        ISBLANK(ChangeValue) || ISBLANK(PeriodLabel),
+			        BLANK(),
+			        FORMAT(ChangeValue * 100, "+0.00;-0.00;0.00")
+			            & " pp "
+			            & PeriodLabel
+			    )
+		lineageTag: 871f910a-c810-441a-b268-67d19e64479e
+
+	measure 'On-Time Rate Indicator Colour' =
+			
+			VAR ChangeValue =
+			    [On-Time Rate Change]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+		lineageTag: d046fb39-ce49-4368-ae6a-2fc9cdc4ceb0
+
+	measure 'Loads Indicator Colour' =
+			
+			VAR ChangeValue =
+			    [Loads Change %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+		lineageTag: 2c98e05a-6ef4-475b-8979-f64d12d9c8a7
+
+	measure 'Previous Period Fleet MPG' =
+			
+			VAR CurrentStartDate =
+			    MIN('gold dim_date'[full_date])
+			VAR CurrentEndDate =
+			    MAX('gold dim_date'[full_date])
+			VAR PeriodLength =
+			    DATEDIFF(CurrentStartDate, CurrentEndDate, DAY) + 1
+			VAR IsFullYear =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), 1, 1)
+			        && CurrentEndDate = DATE(YEAR(CurrentEndDate), 12, 31)
+			VAR IsFullMonth =
+			    YEAR(CurrentStartDate) = YEAR(CurrentEndDate)
+			        && MONTH(CurrentStartDate) = MONTH(CurrentEndDate)
+			        && CurrentStartDate = DATE(YEAR(CurrentStartDate), MONTH(CurrentStartDate), 1)
+			        && CurrentEndDate = EOMONTH(CurrentStartDate, 0)
+			VAR PreviousStartDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 1, 1),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -2) + 1,
+			        CurrentStartDate - PeriodLength
+			    )
+			VAR PreviousEndDate =
+			    SWITCH(
+			        TRUE(),
+			        IsFullYear, DATE(YEAR(CurrentStartDate) - 1, 12, 31),
+			        IsFullMonth, EOMONTH(CurrentStartDate, -1),
+			        CurrentStartDate - 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(CurrentStartDate) || ISBLANK(CurrentEndDate),
+			        BLANK(),
+			        CALCULATE(
+			            [Weighted Fleet MPG],
+			            REMOVEFILTERS('gold dim_date'),
+			            DATESBETWEEN(
+			                'gold dim_date'[full_date],
+			                PreviousStartDate,
+			                PreviousEndDate
+			            )
+			        )
+			    )
+		lineageTag: 09dc22a2-748f-4957-87fe-3070ed849af1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fleet MPG Change %' =
+			
+			VAR CurrentMPG =
+			    [Weighted Fleet MPG]
+			VAR PreviousMPG =
+			    [Previous Period Fleet MPG]
+			RETURN
+			    IF(
+			        ISBLANK(PreviousMPG) || PreviousMPG = 0,
+			        BLANK(),
+			        DIVIDE(
+			            CurrentMPG - PreviousMPG,
+			            PreviousMPG
+			        )
+			    )
+		lineageTag: d20faaf0-d9f6-40f3-a3f9-d3ae89f9ab35
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fleet MPG Indicator Colour' =
+			
+			VAR ChangeValue =
+			    [Fleet MPG Change %]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+		lineageTag: 71c024b7-3910-4882-a9ea-28bf5b19c235
+
+	measure 'Fleet MPG Trend Icon' =
+			
+			VAR ChangeValue =
+			    [Fleet MPG Change %]
+			VAR IconColour =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(ChangeValue), "#64748B",
+			        ChangeValue > 0, "#16A34A",
+			        ChangeValue < 0, "#DC2626",
+			        "#64748B"
+			    )
+			VAR IconPath =
+			    SWITCH(
+			        TRUE(),
+			        ChangeValue > 0, "M3 17l6-6 4 4 8-8M14 7h7v7",
+			        ChangeValue < 0, "M3 7l6 6 4-4 8 8M14 17h7v-7",
+			        "M4 12h16"
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>"
+			        & "<path d='" & IconPath
+			        & "' fill='none' stroke='" & IconColour
+			        & "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>"
+			        & "</svg>"
+		lineageTag: 96c1c0b3-0981-4b79-9b52-7a2389b678a5
+		dataCategory: ImageUrl
+
+	measure 'Fleet MPG Change Display' =
+			
+			VAR ChangeValue =
+			    [Fleet MPG Change %]
+			VAR PeriodLabel =
+			    [Comparison Period Label]
+			RETURN
+			    IF(
+			        ISBLANK(ChangeValue) || ISBLANK(PeriodLabel),
+			        BLANK(),
+			        FORMAT(ChangeValue, "+0.0%;-0.0%;0.0%")
+			            & " "
+			            & PeriodLabel
+			    )
+		lineageTag: a45add1b-bf08-4c8a-8926-3f38e840994b
+
+	measure 'Revenue Latest Month Highlight' =
+			
+			VAR LatestMonth =
+			    MAXX(
+			        ALLSELECTED('gold vw_revenue_performance'[load_year_month]),
+			        'gold vw_revenue_performance'[load_year_month]
+			    )
+			VAR CurrentMonth =
+			    SELECTEDVALUE('gold vw_revenue_performance'[load_year_month])
+			RETURN
+			    IF(
+			        CurrentMonth = LatestMonth,
+			        [Total Reported Load Revenue],
+			        BLANK()
+			    )
+		lineageTag: 6f275dcc-5a36-4ddf-b1ae-c70c24bb4d90
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Measure 6'
+		lineageTag: 88bd6684-a146-49e6-9ad9-9df98ad9f14b
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: db26cdb7-3ae0-4075-b266-c616fde08007
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 9e20e0fb-95e0-43c8-9985-19ab5ced5be4
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 6923508a-da83-4744-86d7-f9ab879f4dd4
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_type
+		dataType: string
+		lineageTag: 106b8fde-2953-4a35-9c51-ac54a552ec9c
+		summarizeBy: none
+		sourceColumn: customer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_terms_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9649d996-c043-490d-8f07-ec5ded980b3d
+		summarizeBy: sum
+		sourceColumn: credit_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_freight_type
+		dataType: string
+		lineageTag: cf470794-ecf4-43a4-bd5e-cedc893ad9c4
+		summarizeBy: none
+		sourceColumn: primary_freight_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_status
+		dataType: string
+		lineageTag: 35ea4a43-7844-4a69-b68b-3cc571df9907
+		summarizeBy: none
+		sourceColumn: account_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 68e428d3-868a-4505-b7d2-533661b89375
+		summarizeBy: none
+		sourceColumn: contract_start_date
+
+		variation Variation
+			isDefault
+			relationship: dd65454c-c696-44e7-8eda-eaefc2466385
+			defaultHierarchy: LocalDateTable_7ba0d30a-ea4c-41e5-abb7-37f2b526f8ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column annual_revenue_potential
+		dataType: int64
+		formatString: 0
+		lineageTag: 888d2c23-5f4c-4618-9a84-43e345637a1d
+		summarizeBy: sum
+		sourceColumn: annual_revenue_potential
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		type: calculated
+		lineageTag: 6b3a3323-df9d-47b7-9a26-10327270175c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-2SCALN7\SQLEXPRESS", "LogisticsAnalytics"),
+				    gold_dim_customer = Source{[Schema="gold",Item="dim_customer"]}[Data]
+				in
+				    gold_dim_customer
+
