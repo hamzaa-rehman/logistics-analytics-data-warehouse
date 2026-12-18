@@ -407,7 +407,7 @@ See [Gold Validation](gold_validation.md) for the evidence and scope of those ch
 
 ## 8. Reporting and Power BI guidance
 
-The views provide subject-specific reporting datasets for Power BI models and downstream analytical queries.
+The views provide subject-specific reporting datasets for Power BI models and downstream analytical queries. The completed Power BI PBIP report project consumes this curated layer and is documented in the [Power BI project guide](../../power-bi/README.md). The SQL validation recorded for these views does not by itself validate the Power BI semantic model, DAX measures, report interactions, or displayed totals.
 
 | Analytical subject | Recommended view |
 |---|---|
