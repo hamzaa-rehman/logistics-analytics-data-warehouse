@@ -24,7 +24,7 @@
 
 This project develops a multi-table logistics dataset into a structured SQL Server analytics platform. It covers the engineering work required to make operational data usable for reporting: ingestion, profiling, investigation, data-type standardisation, relational modelling, dimensional design, reporting-layer development, and validation.
 
-**Implementation boundary:** The SQL warehouse, Gold dimensional model, full-refresh loading procedures, and eight reporting views are implemented. The Power BI semantic model and dashboards are the planned downstream consumption layer and are not presented as completed work.
+**Implementation boundary:** The SQL Server warehouse, Gold dimensional model, full-refresh loading procedures, eight reporting views, and Power BI semantic model/report project are implemented. SQL-layer validation and Power BI report development are documented as separate validation scopes; the presence of a completed PBIP project does not imply that another user's SQL Server connection or refresh environment is configured.
 
 ## Problem statement
 
@@ -456,7 +456,8 @@ The selected measures cover load weights and financial fields, trip distance and
 | **Git and GitHub** | Version control and project documentation |
 | **Draw.io** | Architecture and entity-relationship diagrams |
 | **Excel** | Source data inventory and profiling workbook |
-| **Power BI** | Planned downstream semantic model and dashboard layer |
+| **Power BI Desktop** | Semantic model and five-page logistics dashboard |
+| **Power BI Project (PBIP)** | Version-controlled report and semantic model definitions |
 
 ## Repository guide
 
@@ -468,6 +469,7 @@ The selected measures cover load weights and financial fields, trip distance and
 | docs/gold/ | Gold data dictionary, relationship investigations, KPI findings, reporting-view specifications, and validation evidence |
 | docs/diagrams/ | Architecture, Silver ERD, reporting architecture, coverage, grain, and fanout diagrams |
 | docs/data_inventory/ | Bronze data inventory workbook |
+| power-bi/ | Power BI Project (PBIP), report definition, semantic model, and dashboard documentation |
 | scripts/bronze/ | Bronze DDL, loading, profiling, and investigation SQL |
 | scripts/silver/ | Silver DDL, transactional loading, and reset SQL |
 | scripts/gold/ | Gold DDL, loading, validation, reconciliation, investigations, and reporting views |
@@ -506,6 +508,7 @@ This repository contains SQL Server scripts and source files; it is not a one-cl
 10. Create the eight Gold reporting views using the individual scripts under scripts/gold/views/.
 11. Run Gold structural validation and Silver-to-Gold measure reconciliation.
 12. Review the KPI definitions, reporting grains, and limitations before connecting a BI tool.
+13. Open the Power BI project from `power-bi/` in Power BI Desktop, configure the SQL Server data source for the local environment, and refresh the model. See [Power BI documentation](power-bi/README.md).
 
 ### Execution precautions
 
@@ -529,10 +532,11 @@ The README provides the project overview. The following documents contain the im
 - [Gold KPI investigations and business rules](docs/gold/gold_kpi_investigations.md)
 - [Gold reporting views: grains, joins, measures, and validation](docs/gold/gold_reporting_views.md)
 - [Gold validation and reconciliation record](docs/gold/gold_validation.md)
+- [Power BI dashboard, semantic model, and setup notes](power-bi/README.md)
 
 ## Scope and limitations
 
-This is an analytical data warehouse built over the supplied dataset, not a live production logistics system. The repository does not implement incremental ingestion, orchestration, automated scheduling, streaming, a production deployment pipeline, or a completed Power BI semantic model and dashboard.
+This is an analytical data warehouse and reporting project built over the supplied dataset, not a live production logistics system. The repository does not implement incremental ingestion, orchestration, automated scheduling, streaming, or a production deployment pipeline. The Power BI report and semantic model are included as PBIP source files; refreshing them still requires a compatible Power BI Desktop environment and access to a configured SQL Server instance containing the warehouse.
 
 The two monthly metric source tables are retained in Silver but are not standalone Gold facts in the implemented model. Gold dimensions use Type 1 current attributes rather than historical slowly changing dimension records. No true fleet utilisation percentage, verified customer acquisition date, confirmed currency, or profitability measure is claimed where the source does not support it.
 
