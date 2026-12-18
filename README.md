@@ -24,7 +24,7 @@
 
 This project develops a multi-table logistics dataset into a structured SQL Server analytics platform. It covers the engineering work required to make operational data usable for reporting: ingestion, profiling, investigation, data-type standardisation, relational modelling, dimensional design, reporting-layer development, and validation.
 
-**Implementation boundary:** The SQL warehouse, Gold dimensional model, full-refresh loading procedures, and eight reporting views are implemented. The Power BI semantic model and dashboards are the planned downstream consumption layer and are not presented as completed work.
+**Implementation status:** The SQL warehouse, Gold dimensional model, full-refresh loading procedures, eight reporting views, and Power BI report project are implemented. The Power BI project is provided in PBIP source format; refreshing it requires a compatible Power BI Desktop environment and access to a configured SQL Server database.
 
 ## Problem statement
 
@@ -83,6 +83,24 @@ The flow is deliberate:
 - Silver applies approved data types and targeted standardisation while preserving source entities and record grain.
 - Gold organises the validated entities into facts and dimensions, then exposes subject-specific reporting datasets.
 - BI tools can consume the Gold model and reporting views without rebuilding the core business logic in every report.
+
+## Power-bi reporting layer
+
+The completed Power BI report consumes the curated Gold reporting layer and presents the logistics dataset through five report pages:
+
+| Report page | Analytical focus |
+|---|---|
+| Executive Overview | High-level operational and financial indicators for an initial performance review |
+| Fleet & Cost | Fleet activity, fuel purchasing, and recorded cost comparisons |
+| Safety & Maintenance | Safety incident patterns, maintenance activity, recorded costs, and downtime |
+| Delivery Performance | Delivery service outcomes, on-time performance, and detention analysis |
+| Customer & Revenue | Customer activity and reported load revenue |
+
+The report is stored as a Power BI Project (PBIP), with the report definition and semantic model maintained as separate project folders under [power-bi/](power-bi/). The semantic model references the Gold reporting views and dimensions. The report definitions are version-controlled as source files rather than as a single large PBIX binary.
+
+**Reproducibility note:** The PBIP project contains report and semantic-model definitions, not a portable copy of the SQL Server database. To inspect and refresh the report, configure a compatible Power BI Desktop environment, restore or build the SQL Server warehouse using this repository, and update the data-source connection to the local SQL Server instance. A developer's local connection settings are not a shared database endpoint. Review the [Power BI project guide](power-bi/README.md) before opening or refreshing the report.
+
+Dashboard screenshots will be added to [power-bi/screenshots/](power-bi/screenshots/) and linked from the Power BI project guide after the final captures are reviewed.
 
 ## Source dataset and inventory
 
@@ -456,7 +474,7 @@ The selected measures cover load weights and financial fields, trip distance and
 | **Git and GitHub** | Version control and project documentation |
 | **Draw.io** | Architecture and entity-relationship diagrams |
 | **Excel** | Source data inventory and profiling workbook |
-| **Power BI** | Planned downstream semantic model and dashboard layer |
+| **Power BI Desktop** | Report authoring, semantic model, and PBIP project source control |
 
 ## Repository guide
 
@@ -471,6 +489,7 @@ The selected measures cover load weights and financial fields, trip distance and
 | scripts/bronze/ | Bronze DDL, loading, profiling, and investigation SQL |
 | scripts/silver/ | Silver DDL, transactional loading, and reset SQL |
 | scripts/gold/ | Gold DDL, loading, validation, reconciliation, investigations, and reporting views |
+| power-bi/ | Power BI Project report definition, semantic model, setup guide, and dashboard screenshots |
 | tests/ | Bronze and Silver validation SQL |
 
 ### Key implementation files
@@ -506,6 +525,7 @@ This repository contains SQL Server scripts and source files; it is not a one-cl
 10. Create the eight Gold reporting views using the individual scripts under scripts/gold/views/.
 11. Run Gold structural validation and Silver-to-Gold measure reconciliation.
 12. Review the KPI definitions, reporting grains, and limitations before connecting a BI tool.
+13. Open the PBIP project using the instructions in [power-bi/README.md](power-bi/README.md), configure its SQL Server connection, refresh the model, and validate report totals against the Gold reporting layer.
 
 ### Execution precautions
 
@@ -529,10 +549,11 @@ The README provides the project overview. The following documents contain the im
 - [Gold KPI investigations and business rules](docs/gold/gold_kpi_investigations.md)
 - [Gold reporting views: grains, joins, measures, and validation](docs/gold/gold_reporting_views.md)
 - [Gold validation and reconciliation record](docs/gold/gold_validation.md)
+- [Power BI report and semantic model guide](power-bi/README.md)
 
 ## Scope and limitations
 
-This is an analytical data warehouse built over the supplied dataset, not a live production logistics system. The repository does not implement incremental ingestion, orchestration, automated scheduling, streaming, a production deployment pipeline, or a completed Power BI semantic model and dashboard.
+This is an analytical data warehouse built over the supplied dataset, not a live production logistics system. The repository does not implement incremental ingestion, orchestration, automated scheduling, streaming, or a production deployment pipeline. The Power BI report project is included as PBIP source, but it is not a hosted Power BI Service deployment and does not include a shared SQL Server instance or a portable refreshed data cache.
 
 The two monthly metric source tables are retained in Silver but are not standalone Gold facts in the implemented model. Gold dimensions use Type 1 current attributes rather than historical slowly changing dimension records. No true fleet utilisation percentage, verified customer acquisition date, confirmed currency, or profitability measure is claimed where the source does not support it.
 
