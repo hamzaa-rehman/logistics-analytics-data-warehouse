@@ -93,17 +93,31 @@ Those SQL checks do not, by themselves, validate the Power BI layer. After confi
 
 Do not interpret recorded financial amounts as AED, USD, or another currency. The source dataset does not establish a currency. Likewise, descriptive cost comparisons are not verified profitability measures or confirmed operating cost per mile.
 
-## Screenshots
+## Dashboard screenshots
 
-Dashboard screenshots will be added here after the final visual review. The planned captures are:
+The repository includes screenshots of all five report pages. These are static previews of the committed PBIP report; interactive filtering and drill-through require opening the project in Power BI Desktop.
 
-- Executive Overview
-- Fleet & Cost
-- Safety & Maintenance
-- Delivery Performance
-- Customer & Revenue
+### Executive Overview
 
-Screenshots should be exported from the refreshed report and should show readable titles, filters, labels, and values. Avoid including personal credentials, connection details, or other environment-specific information.
+![Executive Overview dashboard](Screenshots/Executive%20Overview.png)
+
+### Fleet & Cost
+
+![Fleet and Cost dashboard](Screenshots/Fleet%20%26%20Cost.png)
+
+### Safety & Maintenance
+
+![Safety and Maintenance dashboard](Screenshots/Safety%20%26%20Maintenance.png)
+
+### Delivery Performance
+
+![Delivery Performance dashboard](Screenshots/Delivery%20Performance.png)
+
+### Customer & Revenue
+
+![Customer and Revenue dashboard](Screenshots/Customer%20Revenue.png)
+
+The screenshots are provided for visual review. To interact with the report, open the PBIP project using the instructions above.
 
 ## Project files
 
