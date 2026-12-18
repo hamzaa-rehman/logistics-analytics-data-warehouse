@@ -368,7 +368,11 @@ The completed Power BI Project (PBIP) provides an interactive reporting layer ov
 | Delivery Performance | Delivery-event performance and detention |
 | Customer & Revenue | Customer activity and reported revenue |
 
-The semantic model includes the eight Gold reporting views and seven Gold dimensions. The PBIP source files are maintained in [`power-bi/`](power-bi/), with report setup, model scope, refresh requirements, and screenshot placement documented in [`power-bi/README.md`](power-bi/README.md).
+The semantic model includes the eight Gold reporting views and seven Gold dimensions. The repository includes visual screenshots of all five report pages. The PBIP source, dashboard screenshot gallery, model scope, and refresh instructions are documented in [`power-bi/`](power-bi/) and [`power-bi/README.md`](power-bi/README.md).
+
+![Executive Overview dashboard](power-bi/Screenshots/Executive%20Overview.png)
+
+[View all five dashboard screenshots and open the Power BI project](power-bi/README.md).
 
 **Refresh requirement:** the committed project contains an environment-specific SQL Server source reference. Users must configure the data source for a SQL Server instance containing the `DataWarehouse` database and required Gold objects, then refresh the model in Power BI Desktop. The repository does not provide a hosted Power BI service report or a portable database connection.
 
