@@ -28,7 +28,7 @@ datasets/
 
 ## Source dataset
 
-The `logistics_operations_database/` directory contains the 14 CSV source files for the Logistics Operations Database dataset, identified in this project as a Kaggle dataset.
+The `logistics_operations_database/` directory contains the 14 CSV source files from **Yogape Rodriguez’s [Logistics Operations Database dataset on Kaggle](https://www.kaggle.com/datasets/yogape/logistics-operations-database)** (2025). The dataset is synthetic and represents logistics operations across 2022–2024.
 
 These files are the raw inputs for the Bronze ingestion process. The Bronze layer preserves the source values as text in VARCHAR columns; data cleaning, standardization, and type conversion are deferred to the Silver layer.
 
