@@ -9,7 +9,7 @@ The repeatable SQL is maintained in:
 - [Gold structural and fact validation SQL](../../scripts/gold/validate_gold.sql)
 - [Gold measure reconciliation SQL](../../scripts/gold/reconcile_gold_measures.sql)
 
-**Overall status:** The Gold structural, relationship, dimension and fact business-key, dimension and fact row-count, selected measure-reconciliation, and date-dimension checks documented here have passed based on SQL results executed and shared by the project owner. The eight Gold reporting views have since been implemented, validated, and documented in [Gold Reporting Views](gold_reporting_views.md). The Power BI semantic model and reports remain downstream work and are not represented as completed here.
+**Overall status:** The Gold structural, relationship, dimension and fact business-key, dimension and fact row-count, selected measure-reconciliation, and date-dimension checks documented here have passed based on SQL results executed and shared by the project owner. The eight Gold reporting views have since been implemented, validated, and documented in [Gold Reporting Views](gold_reporting_views.md). A Power BI PBIP report project has since been added to the repository. This document remains limited to SQL Gold validation; the report project requires separate checks of its data-source configuration, semantic-model relationships, DAX measures, filter behaviour, and displayed totals.
 
 **Database:** `LogisticsAnalytics`  
 **Source layer:** `silver`  
@@ -178,16 +178,20 @@ The evidence above supports the following conclusions:
 
 The checks do **not** establish that every source business rule is correct, that all descriptive attributes have been exhaustively reconciled, or that future reporting calculations are automatically correct. The eight Gold reporting views apply the approved KPI definitions, aggregation grains, NULL treatment, and fanout-prevention strategies documented in [Gold Reporting Views](gold_reporting_views.md). Those principles must continue to be preserved in the Power BI semantic model and reports, which require their own validation.
 
-## 10. Downstream work
+## 10. Downstream reporting status
 
-The Gold structural and selected measure-preservation validation milestone is complete. The eight subject-specific Gold reporting views have also been implemented, validated, and documented. The next development stage is Power BI:
+The Gold structural and selected measure-preservation validation milestone is complete. The eight subject-specific Gold reporting views have also been implemented, validated, and documented. A Power BI report project is now included in [power-bi/](../../power-bi/).
 
-- Build the semantic model using the approved Gold reporting views and dimensional model.
-- Define and validate report measures against the approved KPI definitions and aggregation grains.
-- Design the report pages and visuals for the revenue, delivery, fleet, customer, fuel, maintenance, safety, and truck cost subjects.
-- Test relationships, filter behaviour, totals, NULL handling, and the treatment of partial January 2025 data.
+The PBIP project contains the report definition and semantic-model source. Its presence does not extend the SQL validation results in this document to the Power BI layer. Before treating a refreshed report as validated in another environment, independently verify:
 
-These are downstream reporting deliverables, not outstanding Gold structural or measure-reconciliation checks.
+- SQL Server data-source configuration and successful refresh.
+- Semantic-model relationships, cardinality, and filter direction.
+- DAX measure definitions against the approved KPI definitions and reporting grains.
+- Visual totals and subtotals against the corresponding Gold reporting views.
+- NULL handling, optional assignments, and partial January 2025 periods.
+- Slicer, cross-filter, drillthrough, and page-navigation behaviour where used.
+
+See the [Power BI project guide](../../power-bi/README.md) for the report structure, setup prerequisites, and report-level validation checklist. These checks are separate from the completed Gold SQL validation and must not be inferred from it.
 
 ## 11. Related artifacts
 
