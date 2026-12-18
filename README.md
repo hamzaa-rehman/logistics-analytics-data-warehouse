@@ -70,7 +70,9 @@ These are analytical questions supported to varying degrees by the source. They 
 
 The warehouse follows the Medallion Architecture. Each layer has a defined responsibility and a separate validation purpose.
 
-[Open the editable warehouse architecture diagram](docs/diagrams/Logistics_Data_Warehouse_Architecture%20(1).drawio). The PNG preview will be regenerated from the updated source diagram.
+![Logistics Analytics Data Warehouse architecture](docs/diagrams/Architecture_Diagram.png)
+
+[Open the editable Draw.io architecture source](docs/diagrams/Architecture_Diagram.drawio).
 
 | Layer | Purpose | Implemented design |
 |---|---|---|
