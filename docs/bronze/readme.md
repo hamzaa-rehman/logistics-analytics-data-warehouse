@@ -24,7 +24,9 @@ The 14 source CSV files are stored in [`datasets/logistics_operations_database/`
 
 The project follows the Medallion Architecture, separating source ingestion, structural transformation, and business-focused analytical modelling into three layers. The editable Draw.io source documents the current end-to-end flow from the 14 source CSV files through Bronze, Silver, Gold, and the Power BI reporting layer.
 
-[Open the editable warehouse architecture diagram](../diagrams/Logistics_Data_Warehouse_Architecture%20(1).drawio). A refreshed PNG preview can be added after export from the updated source.
+![Logistics Analytics Data Warehouse architecture](../diagrams/Architecture_Diagram.png)
+
+[Open the editable Draw.io architecture source](../diagrams/Architecture_Diagram.drawio).
 
 Each layer has a distinct responsibility:
 
