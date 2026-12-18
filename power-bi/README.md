@@ -53,6 +53,15 @@ It also includes the seven Gold dimensions:
 
 The model definitions, measures, table metadata, and relationships are stored in `Logistics Project Dashboard.SemanticModel/definition/`.
 
+### Important KPI distinction
+
+The semantic model contains two different on-time measures:
+
+- **On-Time Delivery Rate** uses the additive delivery-only numerator and denominator supplied by the Gold delivery reporting view. This is the approved delivery KPI: on-time Delivery events divided by all Delivery events.
+- **On-Time Event Rate** counts rows with `on_time_flag = TRUE()` across all rows in the event-level view, divided by all rows in that view. Because the view grain is one row per event and includes both pickup and delivery events, this is an all-event measure, not the delivery-only KPI.
+
+Do not label or use **On-Time Event Rate** as the On-Time Delivery Rate. Use the delivery-only measure when reporting delivery punctuality. If the all-event measure is not intentionally used in the report, consider removing it from the model after confirming that no visual depends on it.
+
 ## Open and refresh the project
 
 1. Use a compatible version of Power BI Desktop on Windows.
