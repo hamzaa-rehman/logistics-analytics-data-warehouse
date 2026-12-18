@@ -407,7 +407,7 @@ See [Gold Validation](gold_validation.md) for the evidence and scope of those ch
 
 ## 8. Reporting and Power BI guidance
 
-The views provide subject-specific reporting datasets for Power BI models and downstream analytical queries.
+The views provide subject-specific reporting datasets for Power BI models and downstream analytical queries. The repository's five-page Power BI report consumes this Gold reporting layer; see the [Power BI project documentation](../../power-bi/README.md) for the semantic-model inventory, environment-specific refresh setup, and separate report-validation requirements.
 
 | Analytical subject | Recommended view |
 |---|---|
