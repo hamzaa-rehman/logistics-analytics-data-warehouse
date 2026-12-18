@@ -28,6 +28,8 @@ The project follows the Medallion Architecture, separating source ingestion, str
 
 [Open the editable Draw.io architecture source](../diagrams/Architecture_Diagram.drawio).
 
+The Gold layer exposes **eight business-focused reporting views**, providing reusable datasets for revenue, delivery, fleet, customer, fuel cost, maintenance, safety, and truck cost-efficiency analysis.
+
 Each layer has a distinct responsibility:
 
 - **Bronze:** Ingests and preserves the source data in its raw VARCHAR representation. It does not apply cleaning, typing, or business rules.
