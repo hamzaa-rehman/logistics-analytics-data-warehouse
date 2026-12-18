@@ -89,7 +89,7 @@ The flow is deliberate:
 
 ## Source dataset and inventory
 
-The repository contains 14 CSV files identified as the **Logistics Operations Database** dataset from Kaggle. Together they contain **549,706 records across 150 columns**.
+The repository contains 14 CSV files from **Yogape Rodriguez’s [Logistics Operations Database dataset on Kaggle](https://www.kaggle.com/datasets/yogape/logistics-operations-database)**. The source data covers 2022–2024, with partial January 2025 activity present in selected tables. The 14 files contain **549,706 records across 150 columns**.
 
 ### Source table inventory
 
@@ -569,7 +569,7 @@ The dataset also contains missing operational assignments, partial January 2025 
 
 ## Source attribution and licence
 
-The source files are identified in this project as the **Logistics Operations Database** dataset from Kaggle. Consult the original dataset listing and its applicable licence and usage terms before reusing or redistributing the source data.
+The source files are from **Yogape Rodriguez, [Logistics Operations Database](https://www.kaggle.com/datasets/yogape/logistics-operations-database) (Kaggle, 2025)**. The dataset is synthetic and represents logistics operations across 2022–2024. Consult the [original Kaggle listing](https://www.kaggle.com/datasets/yogape/logistics-operations-database) for the dataset's licence and usage terms before reusing or redistributing the source data.
 
 The repository's [MIT License](LICENSE) applies to the project code and documentation to the extent permitted. It does not replace or override the source dataset's licence or usage conditions.
 
